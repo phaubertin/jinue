@@ -102,7 +102,7 @@ void descriptor_open(process_t *process, int fd, const descriptor_t *in);
 
 int descriptor_close(process_t *process, int fd);
 
-ipc_endpoint_t *descriptor_get_endpoint(descriptor_t *desc);
+endpoint_t *descriptor_get_endpoint(descriptor_t *desc);
 
 process_t *descriptor_get_process(descriptor_t *desc);
 

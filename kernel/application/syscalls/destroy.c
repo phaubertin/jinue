@@ -49,7 +49,7 @@ int destroy(int fd) {
     object_header_t *object = desc.object;
 
     /* TODO support other object types */
-    if(object->type != object_type_ipc_endpoint) {
+    if(object->type != object_type_endpoint) {
         descriptor_unreference_object(&desc);
         return -JINUE_EBADF;
     }

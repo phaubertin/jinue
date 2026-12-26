@@ -53,8 +53,8 @@ static void free_op(object_header_t *object);
 
 static const object_type_t object_type = {
     .all_permissions    = JINUE_PERM_SEND | JINUE_PERM_RECEIVE,
-    .name               = "ipc_endpoint",
-    .size               = sizeof(ipc_endpoint_t),
+    .name               = "endpoint",
+    .size               = sizeof(endpoint_t),
     .open               = open_op,
     .close              = close_op,
     .destroy            = destroy_op,
@@ -64,10 +64,10 @@ static const object_type_t object_type = {
 };
 
 /** runtime type definition for an IPC endpoint */
-const object_type_t *object_type_ipc_endpoint = &object_type;
+const object_type_t *object_type_endpoint = &object_type;
 
 /** slab cache used for allocating IPC endpoint objects */
-static slab_cache_t ipc_endpoint_cache;
+static slab_cache_t endpoint_cache;
 
 /**
  * Object constructor for IPC endpoint slab allocator
@@ -78,9 +78,9 @@ static slab_cache_t ipc_endpoint_cache;
  * @param size size in bytes of the IPC endpoint object (ignored)
  */
 static void cache_ctor_op(void *buffer, size_t size) {
-    ipc_endpoint_t *endpoint = buffer;
+    endpoint_t *endpoint = buffer;
     
-    object_init_header(&endpoint->header, object_type_ipc_endpoint);
+    object_init_header(&endpoint->header, object_type_endpoint);
     init_list(&endpoint->send_list);
     init_list(&endpoint->recv_list);
     init_spinlock(&endpoint->lock);
@@ -92,7 +92,7 @@ static void cache_ctor_op(void *buffer, size_t size) {
  *
  * @param endpoint the endpoint
  */
-static void add_receiver(ipc_endpoint_t *endpoint) {
+static void add_receiver(endpoint_t *endpoint) {
     add_atomic(&endpoint->receivers_count, 1);
 }
 
@@ -102,7 +102,7 @@ static void add_receiver(ipc_endpoint_t *endpoint) {
  * @param endpoint the endpoint
  * @return updated number of references allowed to receive
  */
-static int sub_receiver(ipc_endpoint_t *endpoint) {
+static int sub_receiver(endpoint_t *endpoint) {
     return add_atomic(&endpoint->receivers_count, -1);
 }
 
@@ -117,7 +117,7 @@ static int sub_receiver(ipc_endpoint_t *endpoint) {
  */
 static void open_op(object_header_t *object, const descriptor_t *desc) {
     if(descriptor_has_permissions(desc, JINUE_PERM_RECEIVE)) {
-        ipc_endpoint_t *endpoint = (ipc_endpoint_t *)object;
+        endpoint_t *endpoint = (endpoint_t *)object;
         add_receiver(endpoint);
     }
 }
@@ -134,7 +134,7 @@ static void open_op(object_header_t *object, const descriptor_t *desc) {
  */
 static void close_op(object_header_t *object, const descriptor_t *desc) {
     if(descriptor_has_permissions(desc, JINUE_PERM_RECEIVE)) {
-        ipc_endpoint_t *endpoint = (ipc_endpoint_t *)object;
+        endpoint_t *endpoint = (endpoint_t *)object;
         int receivers = sub_receiver(endpoint);
 
         if(receivers < 1) {
@@ -147,7 +147,7 @@ static void close_op(object_header_t *object, const descriptor_t *desc) {
  * Initialize the IPC endpoint slab cache
  */
 void initialize_endpoint_cache(void) {
-    init_object_cache(&ipc_endpoint_cache, object_type_ipc_endpoint);
+    init_object_cache(&endpoint_cache, object_type_endpoint);
 }
 
 /**
@@ -155,8 +155,8 @@ void initialize_endpoint_cache(void) {
  *
  * @return endpoint on success, NULL on allocation failure
  */
-ipc_endpoint_t *endpoint_new(void) {
-    ipc_endpoint_t *endpoint = slab_cache_alloc(&ipc_endpoint_cache);
+endpoint_t *endpoint_new(void) {
+    endpoint_t *endpoint = slab_cache_alloc(&endpoint_cache);
 
     if(endpoint != NULL) {
         object_reset_header(&endpoint->header);
@@ -173,7 +173,7 @@ ipc_endpoint_t *endpoint_new(void) {
  * @param object the endpoint object
  */
 static void destroy_op(object_header_t *object) {
-    ipc_endpoint_t *endpoint = (ipc_endpoint_t *)object;
+    endpoint_t *endpoint = (endpoint_t *)object;
 
     while(true) {
         thread_t *sender = list_dequeue(&endpoint->send_list, thread_t, thread_list);
