@@ -210,7 +210,7 @@ static int scatter_message(thread_t *thread, const jinue_message_t *message) {
  */
 int send_message(
         uintptr_t               *errcode,
-        ipc_endpoint_t          *endpoint,
+        endpoint_t              *endpoint,
         thread_t                *sender,
         int                      function,
         uintptr_t                cookie,
@@ -290,7 +290,7 @@ int send_message(
  * @return received message size in bytes on success, negated error number on error
  *
  */
-int receive_message(ipc_endpoint_t *endpoint, thread_t *receiver, jinue_message_t *message) {
+int receive_message(endpoint_t *endpoint, thread_t *receiver, jinue_message_t *message) {
     int recv_buffer_size = get_receive_buffers_size(message);
 
     if(recv_buffer_size < 0) {

@@ -326,14 +326,14 @@ int descriptor_close(process_t *process, int fd) {
  * @param desc descriptor
  * @return IPC endpoint on success, NULL on failure
  */
-ipc_endpoint_t *descriptor_get_endpoint(descriptor_t *desc) {
+endpoint_t *descriptor_get_endpoint(descriptor_t *desc) {
     object_header_t *object = desc->object;
 
-    if(object->type != object_type_ipc_endpoint) {
+    if(object->type != object_type_endpoint) {
         return NULL;
     }
 
-    return (ipc_endpoint_t *)object;
+    return (endpoint_t *)object;
 }
 
 /**

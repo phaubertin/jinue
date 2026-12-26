@@ -53,7 +53,7 @@ int create_endpoint(int fd) {
         return status;
     }
 
-    ipc_endpoint_t *endpoint = endpoint_new();
+    endpoint_t *endpoint = endpoint_new();
 
     if(endpoint == NULL) {
         descriptor_free_reservation(process, fd);
@@ -62,7 +62,7 @@ int create_endpoint(int fd) {
 
     descriptor_t desc;
     desc.object = endpoint_object(endpoint);
-    desc.flags  = DESC_FLAG_OWNER | object_type_ipc_endpoint->all_permissions;
+    desc.flags  = DESC_FLAG_OWNER | object_type_endpoint->all_permissions;
     desc.cookie = 0;
 
     descriptor_open(process, fd, &desc);

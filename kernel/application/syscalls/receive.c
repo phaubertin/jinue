@@ -46,7 +46,7 @@ int receive(int fd, jinue_message_t *message) {
         return status;
     }
 
-    ipc_endpoint_t *endpoint = descriptor_get_endpoint(&desc);
+    endpoint_t *endpoint = descriptor_get_endpoint(&desc);
 
     if(endpoint == NULL) {
         descriptor_unreference_object(&desc);

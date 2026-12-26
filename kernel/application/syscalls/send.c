@@ -46,7 +46,7 @@ int send(uintptr_t *errcode, int fd, int function, const jinue_message_t *messag
         return status;
     }
 
-    ipc_endpoint_t *endpoint = descriptor_get_endpoint(&desc);
+    endpoint_t *endpoint = descriptor_get_endpoint(&desc);
 
     if(endpoint == NULL) {
         descriptor_unreference_object(&desc);

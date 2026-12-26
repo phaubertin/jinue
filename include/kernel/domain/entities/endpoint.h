@@ -34,14 +34,14 @@
 
 #include <kernel/types.h>
 
-extern const object_type_t *object_type_ipc_endpoint;
+extern const object_type_t *object_type_endpoint;
 
-static inline object_header_t *endpoint_object(ipc_endpoint_t *endpoint) {
+static inline object_header_t *endpoint_object(endpoint_t *endpoint) {
     return &endpoint->header;
 }
 
 void initialize_endpoint_cache(void);
 
-ipc_endpoint_t *endpoint_new(void);
+endpoint_t *endpoint_new(void);
 
 #endif

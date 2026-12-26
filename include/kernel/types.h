@@ -137,7 +137,7 @@ typedef struct {
     list_t          send_list;
     list_t          recv_list;
     int             receivers_count;
-} ipc_endpoint_t;
+} endpoint_t;
 
 typedef struct {
     void    *start;
