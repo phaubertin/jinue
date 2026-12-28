@@ -140,6 +140,12 @@ typedef struct {
 } endpoint_t;
 
 typedef struct {
+    object_header_t  header;
+    endpoint_t      *endpoint;
+    uintptr_t        cookie;
+} connection_t;
+
+typedef struct {
     void    *start;
     size_t   size;
 } exec_file_t;

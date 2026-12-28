@@ -30,6 +30,7 @@
  */
 
 #include <jinue/shared/asm/errno.h>
+#include <kernel/domain/entities/connection.h>
 #include <kernel/domain/entities/descriptor.h>
 #include <kernel/domain/entities/endpoint.h>
 #include <kernel/domain/entities/object.h>
@@ -315,12 +316,34 @@ int descriptor_close(process_t *process, int fd) {
 }
 
 /**
+ * Get IPC connection referenced by descriptor
+ * 
+ * If the specified descriptor refers to an IPC connection, a pointer to that
+ * endpoint is returned. Otherwise, the function fails by returning NULL.
+ * 
+ * This function is typically called on a descriptor copy obtained by calling
+ * descriptor_access_object().
+ * 
+ * @param desc descriptor
+ * @return IPC connection on success, NULL on failure
+ */
+connection_t *descriptor_get_connection(descriptor_t *desc) {
+    object_header_t *object = desc->object;
+
+    if(object->type != object_type_connection) {
+        return NULL;
+    }
+
+    return (connection_t *)object;
+}
+
+/**
  * Get IPC endpoint referenced by descriptor
  * 
  * If the specified descriptor refers to an IPC endpoint, a pointer to that
  * endpoint is returned. Otherwise, the function fails by returning NULL.
  * 
- * This function is typically called on a descriptor copy obtain by calling
+ * This function is typically called on a descriptor copy obtained by calling
  * descriptor_access_object().
  * 
  * @param desc descriptor
@@ -342,7 +365,7 @@ endpoint_t *descriptor_get_endpoint(descriptor_t *desc) {
  * If the specified descriptor refers to a process, a pointer to that process
  * is returned. Otherwise, the function fails by returning NULL.
  * 
- * This function is typically called on a descriptor copy obtain by calling
+ * This function is typically called on a descriptor copy obtained by calling
  * descriptor_access_object().
  * 
  * @param desc descriptor
@@ -364,7 +387,7 @@ process_t *descriptor_get_process(descriptor_t *desc) {
  * If the specified descriptor refers to a thread, a pointer to that thread
  * is returned. Otherwise, the function fails by returning NULL.
  * 
- * This function is typically called on a descriptor copy obtain by calling
+ * This function is typically called on a descriptor copy obtained by calling
  * descriptor_access_object().
  * 
  * @param desc descriptor

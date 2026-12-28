@@ -183,11 +183,11 @@ more than one. Its meaning is architecture dependent. See
 
 The user space loader sets up the following initial descriptors.
 
-| Descriptor<br>Number | Name                         | Description         |
-|----------------------|------------------------------|---------------------|
-| 0                    | `JINUE_DESC_SELF_PROCESS`    | Self process        |
-| 1                    | `JINUE_DESC_MAIN_THREAD`     | Main thread         |
-| 2                    | `JINUE_DESC_LOADER_ENDPOINT` | Loader IPC endpoint |
+| Descriptor<br>Number | Name                           | Description               |
+|----------------------|--------------------------------|---------------------------|
+| 0                    | `JINUE_DESC_SELF_PROCESS`      | Self process              |
+| 1                    | `JINUE_DESC_MAIN_THREAD`       | Main thread               |
+| 2                    | `JINUE_DESC_LOADER_CONNECTION` | IPC connection to loader  |
 
 ### Self Process Descriptor
 

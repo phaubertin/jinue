@@ -126,6 +126,17 @@ static int do_main(int argc, char *argv[]) {
         return EXIT_FAILURE;
     }
 
+    jinue_info("Creating client connection.");
+
+    int connection = libc_allocate_descriptor();
+
+    status = jinue_create_connection(connection, endpoint, 0, &errno);
+
+    if(status < 0) {
+        jinue_error("error: could not create IPC connection: %s", strerror(errno));
+        return EXIT_FAILURE;
+    }
+
     jinue_info("Creating client process.");
 
     message_context_t message_context;
@@ -173,7 +184,7 @@ static int do_main(int argc, char *argv[]) {
 
     jinue_info("---");
 
-    status = exec(process, &thread, &exec_file, argc, argv, endpoint);
+    status = exec(process, &thread, &exec_file, argc, argv, connection);
 
     if(status != EXIT_SUCCESS) {
         jinue_error("error: could not load client ELF file: %s", strerror(errno));

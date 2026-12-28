@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2019-2024 Philippe Aubertin.
+ * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -29,7 +29,6 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include <jinue/shared/asm/errno.h>
 #include <jinue/shared/asm/permissions.h>
 #include <kernel/domain/alloc/slab.h>
 #include <kernel/domain/entities/descriptor.h>
@@ -52,7 +51,7 @@ static void destroy_op(object_header_t *object);
 static void free_op(object_header_t *object);
 
 static const object_type_t object_type = {
-    .all_permissions    = JINUE_PERM_SEND | JINUE_PERM_RECEIVE,
+    .all_permissions    = JINUE_PERM_RECEIVE,
     .name               = "endpoint",
     .size               = sizeof(endpoint_t),
     .open               = open_op,

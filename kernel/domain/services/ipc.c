@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2019-2024 Philippe Aubertin.
+ * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -200,20 +200,19 @@ static int scatter_message(thread_t *thread, const jinue_message_t *message) {
  * contain the message to be sent. The receive buffers will be used to store the
  * reply from the receiving thread.
  *
- * @param endpoint IPC endpoint to which the message is sent
+ * @param connection IPC connection to which the message is sent
  * @param sender thread sending the message
+ * @param errcode pointer to error code to be set by receiver
  * @param function function number of the message
- * @param cookie cookie value sent with the message
  * @param message structure describing the message
  * @return message size in bytes on success, negated error number on error
  *
  */
 int send_message(
-        uintptr_t               *errcode,
-        endpoint_t              *endpoint,
+        connection_t            *connection,
         thread_t                *sender,
+        uintptr_t               *errcode,
         int                      function,
-        uintptr_t                cookie,
         const jinue_message_t   *message) {
 
     int recv_buffer_size = get_receive_buffers_size(message);
@@ -226,13 +225,15 @@ int send_message(
     sender->message_errno           = 0;
     sender->message_reply_errcode   = 0;
     sender->message_function        = function;
-    sender->message_cookie          = cookie;
+    sender->message_cookie          = connection->cookie;
 
     int gather_result = gather_message(sender, message);
 
     if(gather_result < 0) {
         return gather_result;
     }
+
+    endpoint_t *endpoint = connection->endpoint;
 
     spin_lock(&endpoint->lock);
 

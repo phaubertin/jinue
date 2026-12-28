@@ -405,3 +405,19 @@ int jinue_detach_thread(int fd, int *perrno) {
 
     return call_with_usual_convention(&args, perrno);
 }
+
+int jinue_create_connection(
+        int          fd,
+        int          endpoint_fd,
+        uintptr_t    cookie,
+        int         *perrno) {
+
+    jinue_syscall_args_t args;
+
+    args.arg0 = JINUE_SYS_CREATE_CONNECTION;
+    args.arg1 = (uintptr_t)fd;
+    args.arg2 = (uintptr_t)endpoint_fd;
+    args.arg3 = cookie;
+
+    return call_with_usual_convention(&args, perrno);
+}

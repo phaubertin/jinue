@@ -47,7 +47,7 @@ int do_exit(void) {
     message.recv_buffers        = NULL;
     message.recv_buffers_length = 0;
 
-    intptr_t retval = jinue_send(SYS_DESC_ENDPOINT, SYS_MSG_EXIT, &message, &errno, NULL);
+    intptr_t retval = jinue_send(SYS_DESC_CONNECTION, SYS_MSG_EXIT, &message, &errno, NULL);
 
     if(retval < 0) {
         jinue_error("error: jinue_send() failed on exit: %s.", strerror(errno));

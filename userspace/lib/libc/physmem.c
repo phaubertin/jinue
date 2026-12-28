@@ -64,7 +64,7 @@ static int initialize_range_from_loader_info(void) {
     message.recv_buffers_length = 1;
 
     int status = jinue_send(
-        JINUE_DESC_LOADER_ENDPOINT,
+        JINUE_DESC_LOADER_CONNECTION,
         JINUE_MSG_GET_MEMINFO,
         &message,
         &errno,

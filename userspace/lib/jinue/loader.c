@@ -102,7 +102,7 @@ const jinue_meminfo_t *jinue_get_meminfo(void *buffer, size_t bufsize) {
     uintptr_t errcode;
 
     int status = jinue_send(
-        JINUE_DESC_LOADER_ENDPOINT,
+        JINUE_DESC_LOADER_CONNECTION,
         JINUE_MSG_GET_MEMINFO,
         &message,
         &errnum,
@@ -166,7 +166,7 @@ int jinue_exit_loader(void) {
     uintptr_t errcode;
 
     int status = jinue_send(
-        JINUE_DESC_LOADER_ENDPOINT,
+        JINUE_DESC_LOADER_CONNECTION,
         JINUE_MSG_EXIT,
         &message,
         &errnum,

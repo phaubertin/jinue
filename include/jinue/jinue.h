@@ -155,4 +155,10 @@ int jinue_set_signal_handler(jinue_sighandler_t handler, int *perrno);
 
 int jinue_detach_thread(int fd, int *perrno);
 
+int jinue_create_connection(
+        int          fd,
+        int          endpoint_fd,
+        uintptr_t    cookie,
+        int         *perrno);
+
 #endif

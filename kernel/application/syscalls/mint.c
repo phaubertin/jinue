@@ -36,7 +36,6 @@
 #include <kernel/domain/entities/process.h>
 
 static int with_target_process(
-        process_t               *current,
         descriptor_t            *owner_desc,
         descriptor_t            *target_desc,
         const jinue_mint_args_t *args) {
@@ -94,7 +93,7 @@ static int with_owner(
         return status;
     }
 
-    status = with_target_process(current, owner_desc, &target_desc, args);
+    status = with_target_process(owner_desc, &target_desc, args);
 
     descriptor_unreference_object(&target_desc);
 

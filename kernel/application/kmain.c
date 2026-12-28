@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2019-2025 Philippe Aubertin.
+ * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -29,6 +29,7 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+#include <kernel/domain/entities/connection.h>
 #include <kernel/domain/entities/endpoint.h>
 #include <kernel/domain/entities/process.h>
 #include <kernel/domain/entities/thread.h>
@@ -82,6 +83,7 @@ void kmain(const char *cmdline) {
     );
 
     /* Initialize object caches. */
+    initialize_connection_cache();
     initialize_endpoint_cache();
     initialize_process_cache();
 

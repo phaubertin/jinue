@@ -39,10 +39,8 @@
 /**
  * Create an IPC endpoint owned by the current thread
  *
- * All currently recognized flags will be deprecated.
- *
- * @param flags flags
- * @return IPC endpoint descriptor on success, negated error number on error
+ * @param fd descriptor number assigned to new endpoint
+ * @return zero on success, negated error number on error
  *
  */
 int create_endpoint(int fd) {

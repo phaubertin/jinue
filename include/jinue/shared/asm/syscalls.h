@@ -50,7 +50,7 @@
 /** get system and kernel address map */
 #define JINUE_SYS_GET_ADDRESS_MAP       8
 
-/** create an IPC object to receive messages */
+/** create an IPC endpoint */
 #define JINUE_SYS_CREATE_ENDPOINT       9
 
 /** receive a message on an IPC object */
@@ -106,6 +106,9 @@
 
 /** detach a thread */
 #define JINUE_SYS_DETACH_THREAD         28
+
+/** create an IPC connection */
+#define JINUE_SYS_CREATE_CONNECTION     29
 
 /** start of function numbers for user space messages */
 #define JINUE_SYS_USER_BASE             4096

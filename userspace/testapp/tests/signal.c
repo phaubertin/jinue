@@ -496,7 +496,7 @@ static bool test_signal_process(void) {
 
 #define MSG_SYNCHRONIZE JINUE_SYS_USER_BASE
 
-static int endpoint;
+static int connection;
 
 static void *thread_func(void *arg) {
     jinue_info("Thread started");
@@ -507,7 +507,7 @@ static void *thread_func(void *arg) {
 
     jinue_info("Thread: wait 1");
 
-    intptr_t ret = jinue_send(endpoint, MSG_SYNCHRONIZE, &message, &errno, NULL);
+    intptr_t ret = jinue_send(connection, MSG_SYNCHRONIZE, &message, &errno, NULL);
 
     if(ret < 0) {
         jinue_error("error: jinue_send() failed: %s.", strerror(errno));
@@ -515,7 +515,7 @@ static void *thread_func(void *arg) {
 
     jinue_info("Thread: wait 2");
 
-    ret = jinue_send(endpoint, MSG_SYNCHRONIZE, &message, &errno, NULL);
+    ret = jinue_send(connection, MSG_SYNCHRONIZE, &message, &errno, NULL);
 
     if(ret < 0) {
         jinue_error("error: jinue_send() failed: %s.", strerror(errno));
@@ -534,8 +534,11 @@ static void *thread_func(void *arg) {
 static bool test_signal_other_thread(void) {
     jinue_info("Creating IPC endpoint");
 
-    endpoint = libc_allocate_descriptor();
+    int endpoint = libc_allocate_descriptor();
     CHECK_ZERO(jinue_create_endpoint(endpoint, NULL));
+
+    connection = libc_allocate_descriptor();
+    CHECK_ZERO(jinue_create_connection(connection, endpoint, 0, NULL));
 
     jinue_info("Blocking signal 1");
 

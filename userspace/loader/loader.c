@@ -127,17 +127,29 @@ static int load_init(
         return EXIT_FAILURE;
     }
 
-    status = jinue_create_endpoint(JINUE_DESC_LOADER_ENDPOINT, &errno);
+    status = jinue_create_endpoint(LOADER_ENDPOINT_DESCRIPTOR, &errno);
 
     if (status != 0) {
         jinue_error("error: could not create endpoint: %s", strerror(errno));
         return EXIT_FAILURE;
     }
 
+    status = jinue_create_connection(
+        JINUE_DESC_LOADER_CONNECTION,
+        LOADER_ENDPOINT_DESCRIPTOR,
+        0,
+        &errno
+    );
+
+    if (status != 0) {
+        jinue_error("error: could not create connection: %s", strerror(errno));
+        return EXIT_FAILURE;
+    }
+
     status = jinue_mint(
-        JINUE_DESC_LOADER_ENDPOINT,
+        JINUE_DESC_LOADER_CONNECTION,
         INIT_PROCESS_DESCRIPTOR,
-        JINUE_DESC_LOADER_ENDPOINT,
+        JINUE_DESC_LOADER_CONNECTION,
         JINUE_PERM_SEND,
         0,
         &errno
