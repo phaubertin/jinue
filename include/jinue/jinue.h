@@ -156,7 +156,7 @@ int jinue_detach_thread(int fd, int *perrno);
 
 int jinue_create_connection(
         int          fd,
-        int          endpoint_fd,
+        int          endpoint,
         uintptr_t    cookie,
         int         *perrno);
 

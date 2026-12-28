@@ -79,16 +79,16 @@ static int with_endpoint_desc(
  * Create an IPC connection owned by the current thread
  *
  * @param fd descriptor number assigned to new connection
- * @param endpoint_fd endpoint descriptor number
+ * @param endpoint endpoint descriptor number
  * @param cookie cookie value set on ne connection
  * @return zero on success, negated error number on error
  *
  */
-int create_connection(int fd, int endpoint_fd, uintptr_t cookie) {
+int create_connection(int fd, int endpoint, uintptr_t cookie) {
     process_t *process = get_current_process();
 
     descriptor_t endpoint_desc;
-    int status = descriptor_access_object(&endpoint_desc, process, endpoint_fd);
+    int status = descriptor_access_object(&endpoint_desc, process, endpoint);
 
     if(status < 0) {
         return status;

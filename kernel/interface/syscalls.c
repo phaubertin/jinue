@@ -643,7 +643,7 @@ static void sys_detach_thread(trapframe_t *trapframe) {
 
 static void sys_create_connection(trapframe_t *trapframe) {
     int fd              = get_descriptor(msg_arg1(trapframe));
-    int endpoint_fd     = get_descriptor(msg_arg2(trapframe));
+    int endpoint        = get_descriptor(msg_arg2(trapframe));
     uintptr_t cookie    = msg_arg3(trapframe);
 
     if(fd < 0) {
@@ -651,12 +651,12 @@ static void sys_create_connection(trapframe_t *trapframe) {
         return;
     }
 
-    if(endpoint_fd < 0) {
+    if(endpoint < 0) {
         set_return_value_or_error(trapframe, fd);
         return;
     }
 
-    int retval = create_connection(fd, endpoint_fd, cookie);
+    int retval = create_connection(fd, endpoint, cookie);
     set_return_value_or_error(trapframe, retval);
 }
 
