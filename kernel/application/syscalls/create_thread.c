@@ -57,7 +57,6 @@ static int with_target_process(process_t *current, int fd, descriptor_t *target_
     descriptor_t desc;
     desc.object = thread_object(thread);
     desc.flags  = DESC_FLAG_OWNER | object_type_thread->all_permissions;
-    desc.cookie = 0;
 
     descriptor_open(current, fd, &desc);
 

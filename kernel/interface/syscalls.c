@@ -461,7 +461,6 @@ static void sys_mint(trapframe_t *trapframe) {
     mint_args.process   = get_descriptor(userspace_mint_args->process);
     mint_args.fd        = get_descriptor(userspace_mint_args->fd);
     mint_args.perms     = userspace_mint_args->perms;
-    mint_args.cookie    = userspace_mint_args->cookie;
     
     if(mint_args.process < 0) {
         set_return_value_or_error(trapframe, mint_args.process);

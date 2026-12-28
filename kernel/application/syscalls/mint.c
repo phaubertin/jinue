@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2024 Philippe Aubertin.
+ * Copyright (C) 2024-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -59,7 +59,6 @@ static int with_target_process(
     descriptor_t dest_desc;
     dest_desc.object = owner_desc->object;
     dest_desc.flags  = args->perms;
-    dest_desc.cookie = args->cookie;
 
     descriptor_open(target, args->fd, &dest_desc);
 

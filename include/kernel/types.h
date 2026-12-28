@@ -72,7 +72,6 @@ struct object_header_t {
 struct descriptor_t {
     object_header_t *object;
     uintptr_t        flags;
-    uintptr_t        cookie;
 };
 
 typedef uint64_t sigmask_t;

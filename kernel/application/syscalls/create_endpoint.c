@@ -61,7 +61,6 @@ int create_endpoint(int fd) {
     descriptor_t desc;
     desc.object = endpoint_object(endpoint);
     desc.flags  = DESC_FLAG_OWNER | object_type_endpoint->all_permissions;
-    desc.cookie = 0;
 
     descriptor_open(process, fd, &desc);
 

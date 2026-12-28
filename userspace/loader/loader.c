@@ -118,7 +118,6 @@ static int load_init(
         INIT_PROCESS_DESCRIPTOR,
         JINUE_DESC_SELF_PROCESS,
         JINUE_PERM_CREATE_THREAD | JINUE_PERM_MAP | JINUE_PERM_OPEN,
-        0,
         &errno
     );
 
@@ -151,7 +150,6 @@ static int load_init(
         INIT_PROCESS_DESCRIPTOR,
         JINUE_DESC_LOADER_CONNECTION,
         JINUE_PERM_SEND,
-        0,
         &errno
     );
 
@@ -172,7 +170,6 @@ static int load_init(
         INIT_PROCESS_DESCRIPTOR,
         JINUE_DESC_MAIN_THREAD,
         JINUE_PERM_START | JINUE_PERM_AWAIT,
-        0,
         &errno
     );
 

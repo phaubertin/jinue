@@ -124,7 +124,6 @@ int jinue_mint(
         int          process,
         int          fd,
         int          perms,
-        uintptr_t    cookie,
         int         *perrno);
 
 int jinue_start_thread(

@@ -51,7 +51,6 @@
 void descriptor_clear(descriptor_t *desc) {
     desc->flags     = DESC_STATE_FREE;
     desc->object    = NULL;
-    desc->cookie    = 0;
 }
 
 /**
@@ -249,8 +248,8 @@ void descriptor_free_reservation(process_t *process, int fd) {
 /**
  * Open a descriptor
  * 
- * This function assigns an object to a descriptor and sets its flags and
- * cookie. The object's reference count is incremented to reflect the new
+ * This function assigns an object to a descriptor and sets its permission
+ * flags. The object's reference count is incremented to reflect the new
  * reference by the descriptor. The object's open op is also called.
  * 
  * The descriptor must have been reserved with descriptor_reserve_unused() before

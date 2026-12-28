@@ -69,7 +69,6 @@ static int with_endpoint_desc(
     descriptor_t desc;
     desc.object = connection_object(connection);
     desc.flags  = DESC_FLAG_OWNER | object_type_connection->all_permissions;
-    desc.cookie = 0;
 
     descriptor_open(process, fd, &desc);
 

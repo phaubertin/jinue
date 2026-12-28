@@ -53,7 +53,6 @@ int create_process(int fd) {
     descriptor_t desc;
     desc.object = process_object(new_process);
     desc.flags  = DESC_FLAG_OWNER | object_type_process->all_permissions;
-    desc.cookie = 0;
 
     descriptor_open(current, fd, &desc);
 
