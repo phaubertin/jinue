@@ -42,6 +42,14 @@ subdirs = \
 	$(virtualbox) \
 	tests
 
+LINT_PATHS = \
+	kernel \
+	include \
+	$(libc) \
+	$(libjinue) \
+	$(userspace)/loader \
+	$(userspace)/testapp
+
 # make all (default target) will build the kernel image
 targets.phony = kernel
 
@@ -52,6 +60,16 @@ include $(common)
 .PHONY: check
 check:
 	make -C tests check
+
+# fix code formatting
+.PHONY: fix
+fix:
+	find $(LINT_PATHS) -name '*.c' -o -name '*.h' | xargs clang-format -i
+
+# check code formatting
+.PHONY: lint
+lint:
+	find $(LINT_PATHS) -name '*.c' -o -name '*.h' | xargs clang-format --dry-run --Werror 
 
 # install kernel image in /boot
 .PHONY: install
