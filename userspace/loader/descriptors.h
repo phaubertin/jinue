@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2023-2024 Philippe Aubertin.
+ * Copyright (C) 2023-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -34,8 +34,10 @@
 
 #include <jinue/shared/asm/descriptors.h>
 
-#define INIT_PROCESS_DESCRIPTOR (JINUE_DESC_LAST + 1)
+#define INIT_PROCESS_DESCRIPTOR     (JINUE_DESC_LAST + 1)
 
-#define INIT_THREAD_DESCRIPTOR  (JINUE_DESC_LAST + 2)
+#define INIT_THREAD_DESCRIPTOR      (JINUE_DESC_LAST + 2)
+
+#define LOADER_ENDPOINT_DESCRIPTOR  (JINUE_DESC_LAST + 3)
 
 #endif

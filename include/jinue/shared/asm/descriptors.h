@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2019-2024 Philippe Aubertin.
+ * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -33,18 +33,18 @@
 #define _JINUE_SHARED_ASM_DESCRIPTORS_H
 
 /** descriptor assigned to refer to own process in loader and initial process */
-#define JINUE_DESC_SELF_PROCESS     0
+#define JINUE_DESC_SELF_PROCESS         0
 
 /** descriptor for initial thread */
-#define JINUE_DESC_MAIN_THREAD      1
+#define JINUE_DESC_MAIN_THREAD          1
 
 /** descriptor for IPC endpoint to loader */
-#define JINUE_DESC_LOADER_ENDPOINT  2
+#define JINUE_DESC_LOADER_CONNECTION    2
 
 /** last descriptor number reserved for loader protocol */
-#define JINUE_DESC_LAST             2
+#define JINUE_DESC_LAST                 2
 
 /** number of descriptors in a process */
-#define JINUE_DESC_NUM              12
+#define JINUE_DESC_NUM                  12
 
 #endif

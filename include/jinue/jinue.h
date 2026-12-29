@@ -124,7 +124,6 @@ int jinue_mint(
         int          process,
         int          fd,
         int          perms,
-        uintptr_t    cookie,
         int         *perrno);
 
 int jinue_start_thread(
@@ -154,5 +153,11 @@ int jinue_get_set_signal_mask(
 int jinue_set_signal_handler(jinue_sighandler_t handler, int *perrno);
 
 int jinue_detach_thread(int fd, int *perrno);
+
+int jinue_create_connection(
+        int          fd,
+        int          endpoint,
+        uintptr_t    cookie,
+        int         *perrno);
 
 #endif

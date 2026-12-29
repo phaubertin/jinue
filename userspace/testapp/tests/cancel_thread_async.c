@@ -42,7 +42,7 @@
 
 #define MSG_SYNCHRONIZE JINUE_SYS_USER_BASE
 
-static int endpoint;
+static int connection;
 
 static void cleanup_routine(void *str) {
     jinue_info("Running cancellation handler: %s", str);
@@ -64,7 +64,7 @@ static void inner_func(void) {
 
     jinue_info("Thread: synchronizing with main thread");
 
-    intptr_t ret = jinue_send(endpoint, MSG_SYNCHRONIZE, &message, &errno, NULL);
+    intptr_t ret = jinue_send(connection, MSG_SYNCHRONIZE, &message, &errno, NULL);
 
     if(ret < 0) {
         jinue_error("error: jinue_send() failed: %s.", strerror(errno));
@@ -95,11 +95,19 @@ void run_cancel_thread_async_test(void) {
 
     jinue_info("Running thread cancellation test...");
 
-    endpoint = libc_allocate_descriptor();
+    int endpoint = libc_allocate_descriptor();
     int status = jinue_create_endpoint(endpoint, &errno);
 
     if(status < 0) {
         jinue_error("error: could not create IPC endpoint: %s", strerror(errno));
+        return;
+    }
+
+    connection = libc_allocate_descriptor();
+    status = jinue_create_connection(connection, endpoint, 0, &errno);
+
+    if(status < 0) {
+        jinue_error("error: could not create IPC connection: %s", strerror(errno));
         return;
     }
 

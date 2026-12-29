@@ -115,7 +115,7 @@ static int do_mmap(
     uintptr_t errcode;
 
     int status = jinue_send(
-        SYS_DESC_ENDPOINT,
+        SYS_DESC_CONNECTION,
         SYS_MSG_MAP_ANON,
         &message,
         &errnum,

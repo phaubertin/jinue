@@ -40,13 +40,12 @@
 #include "exec.h"
 #include "types.h"
 
-static int initialize_descriptors(const process_t *process, const thread_t *thread, int endpoint) {
+static int initialize_descriptors(const process_t *process, const thread_t *thread, int connection) {
     int status = jinue_mint(
         process->fd,
         process->fd,
         SYS_DESC_SELF_PROCESS,
         JINUE_PERM_CREATE_THREAD | JINUE_PERM_MAP | JINUE_PERM_OPEN,
-        0,
         &errno
     );
 
@@ -60,7 +59,6 @@ static int initialize_descriptors(const process_t *process, const thread_t *thre
         process->fd,
         SYS_DESC_MAIN_THREAD,
         JINUE_PERM_START | JINUE_PERM_AWAIT,
-        0,
         &errno
     );
 
@@ -70,16 +68,15 @@ static int initialize_descriptors(const process_t *process, const thread_t *thre
     }
 
     status = jinue_mint(
-        endpoint,
+        connection,
         process->fd,
-        SYS_DESC_ENDPOINT,
+        SYS_DESC_CONNECTION,
         JINUE_PERM_SEND,
-        0,
         &errno
     );
 
     if (status != 0) {
-        jinue_error("error: could not create descriptor for endpoint: %s", strerror(errno));
+        jinue_error("error: could not create descriptor for connection: %s", strerror(errno));
         return EXIT_FAILURE;
     }
 
@@ -92,7 +89,7 @@ int exec(
     const file_t    *exec_file,
     int              argc,
     char            *argv[],
-    int              endpoint
+    int              connection
 ) {
     thread_params_t thread_params;
 
@@ -102,7 +99,7 @@ int exec(
         return status;
     }
 
-    status = initialize_descriptors(process, thread, endpoint);
+    status = initialize_descriptors(process, thread, connection);
 
     if(status != EXIT_SUCCESS) {
         return status;

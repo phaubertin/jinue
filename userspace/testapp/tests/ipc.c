@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2019-2024 Philippe Aubertin.
+ * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -43,7 +43,7 @@
 
 #define MSG_FUNC_TEST   (JINUE_SYS_USER_BASE + 42)
 
-int client_endpoint;
+int connection;
 
 static void ipc_test_run_client(void) {
     /* The order of these buffers is shuffled on purpose because they will be
@@ -81,7 +81,7 @@ static void ipc_test_run_client(void) {
     message.recv_buffers        = reply_buffers;
     message.recv_buffers_length = 3;
 
-    intptr_t ret = jinue_send(client_endpoint, MSG_FUNC_TEST, &message, &errno, NULL);
+    intptr_t ret = jinue_send(connection, MSG_FUNC_TEST, &message, &errno, NULL);
 
     if(ret < 0) {
         jinue_error("error: jinue_send() failed: %s.", strerror(errno));
@@ -97,7 +97,7 @@ static void ipc_test_run_client(void) {
     message.recv_buffers        = NULL;
     message.recv_buffers_length = 0;
 
-    ret = jinue_send(client_endpoint, MSG_FUNC_TEST, &message, &errno, NULL);
+    ret = jinue_send(connection, MSG_FUNC_TEST, &message, &errno, NULL);
 
     if(ret >= 0) {
         jinue_error("error: jinue_send() unexpectedly succeeded");
@@ -145,24 +145,17 @@ void run_ipc_test(void) {
         return;
     }
 
-    client_endpoint = libc_allocate_descriptor();
+    connection = libc_allocate_descriptor();
 
-    if(client_endpoint < 0) {
+    if(connection < 0) {
         jinue_error("error: libc_allocate_descriptor() failed: %s", strerror(errno));
         return;
     }
 
-    status = jinue_mint(
-        endpoint,
-        SYS_DESC_SELF_PROCESS,
-        client_endpoint,
-        JINUE_PERM_SEND,
-        0xca11ab1e,
-        &errno
-    );
+    status = jinue_create_connection(connection, endpoint, 0xca11ab1e, &errno);
 
     if(status < 0) {
-        jinue_error("error: jinue_mint() failed: %s", strerror(errno));
+        jinue_error("error: could not create IPC connection: %s", strerror(errno));
         return;
     }
 
@@ -174,16 +167,16 @@ void run_ipc_test(void) {
     message.recv_buffers        = &recv_buffer;
     message.recv_buffers_length = 1;
 
-    jinue_info("Attempting to call jinue_receive() on the send-only descriptor.");
+    jinue_info("Attempting to call jinue_receive() on the connection descriptor.");
 
-    intptr_t ret = jinue_receive(client_endpoint, &message, &errno);
+    intptr_t ret = jinue_receive(connection, &message, &errno);
 
     if(ret >= 0) {
-        jinue_error("error: jinue_receive() unuexpectedly succeeded.");
+        jinue_error("error: jinue_receive() unexpectedly succeeded.");
         return;
     }
 
-    if(errno != JINUE_EPERM) {
+    if(errno != JINUE_EBADF) {
         jinue_error("error: jinue_receive() failed: %s.", strerror(errno));
         return;
     }

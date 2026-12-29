@@ -1,4 +1,4 @@
-# CREATE_ENDPOINT - Create IPC Endpoint
+# CREATE_ENDPOINT - Create an IPC Endpoint
 
 ## Description
 

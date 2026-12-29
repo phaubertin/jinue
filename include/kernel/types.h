@@ -72,7 +72,6 @@ struct object_header_t {
 struct descriptor_t {
     object_header_t *object;
     uintptr_t        flags;
-    uintptr_t        cookie;
 };
 
 typedef uint64_t sigmask_t;
@@ -138,6 +137,12 @@ typedef struct {
     list_t          recv_list;
     int             receivers_count;
 } endpoint_t;
+
+typedef struct {
+    object_header_t  header;
+    endpoint_t      *endpoint;
+    uintptr_t        cookie;
+} connection_t;
 
 typedef struct {
     void    *start;

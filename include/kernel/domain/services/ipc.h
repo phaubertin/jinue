@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2019-2024 Philippe Aubertin.
+ * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -35,11 +35,10 @@
 #include <kernel/types.h>
 
 int send_message(
-        uintptr_t               *errcode,
-        endpoint_t              *endpoint,
+        connection_t            *connection,
         thread_t                *sender,
+        uintptr_t               *errcode,
         int                      function,
-        uintptr_t                cookie,
         const jinue_message_t   *message);
 
 int receive_message(endpoint_t *endpoint, thread_t *receiver,jinue_message_t *message);

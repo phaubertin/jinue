@@ -11,8 +11,8 @@ argument:
 
 * `recv_function` is set to the function number that was specified by the sender
   when it invoked [SEND](send.md).
-* `recv_cookie` is set to the cookie associated with the descriptor specified by
-  the sender as part of the arguments to [SEND](send.md).
+* `recv_cookie` is set to the cookie associated with the IPC connection that
+  was used to send the message using [SEND](send.md).
 * `reply_max_size` is set to the maximum size of the reply that can be sent back
   when [REPLY](reply.md)ing to the sender.
 

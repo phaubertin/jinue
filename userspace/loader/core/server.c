@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2024 Philippe Aubertin.
+ * Copyright (C) 2024-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -54,7 +54,7 @@ static int receive_message(jinue_message_t *message) {
     message->recv_buffers           = NULL;
     message->recv_buffers_length    = 0;
 
-    int status = jinue_receive(JINUE_DESC_LOADER_ENDPOINT, message, &errno);
+    int status = jinue_receive(LOADER_ENDPOINT_DESCRIPTOR, message, &errno);
 
     if(status < 0) {
         jinue_error("jinue_receive() failed: %s", strerror(errno));

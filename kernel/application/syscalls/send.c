@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2019-2024 Philippe Aubertin.
+ * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -46,9 +46,9 @@ int send(uintptr_t *errcode, int fd, int function, const jinue_message_t *messag
         return status;
     }
 
-    endpoint_t *endpoint = descriptor_get_endpoint(&desc);
+    connection_t *connection = descriptor_get_connection(&desc);
 
-    if(endpoint == NULL) {
+    if(connection == NULL) {
         descriptor_unreference_object(&desc);
         return -JINUE_EBADF;
     }
@@ -58,7 +58,7 @@ int send(uintptr_t *errcode, int fd, int function, const jinue_message_t *messag
         return -JINUE_EPERM;
     }
 
-    status = send_message(errcode, endpoint, sender, function, desc.cookie, message);
+    status = send_message(connection, sender, errcode, function, message);
 
     descriptor_unreference_object(&desc);
 

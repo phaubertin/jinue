@@ -269,7 +269,6 @@ int jinue_mint(
         int          process,
         int          fd,
         int          perms,
-        uintptr_t    cookie,
         int         *perrno) {
     
     jinue_syscall_args_t args;
@@ -278,7 +277,6 @@ int jinue_mint(
     mint_args.process = process;
     mint_args.fd = fd;
     mint_args.perms = perms;
-    mint_args.cookie = cookie;
 
     args.arg0 = JINUE_SYS_MINT;
     args.arg1 = owner;
@@ -402,6 +400,22 @@ int jinue_detach_thread(int fd, int *perrno) {
     args.arg1 = (uintptr_t)fd;
     args.arg2 = 0;
     args.arg3 = 0;
+
+    return call_with_usual_convention(&args, perrno);
+}
+
+int jinue_create_connection(
+        int          fd,
+        int          endpoint,
+        uintptr_t    cookie,
+        int         *perrno) {
+
+    jinue_syscall_args_t args;
+
+    args.arg0 = JINUE_SYS_CREATE_CONNECTION;
+    args.arg1 = (uintptr_t)fd;
+    args.arg2 = (uintptr_t)endpoint;
+    args.arg3 = cookie;
 
     return call_with_usual_convention(&args, perrno);
 }

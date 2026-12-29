@@ -39,11 +39,8 @@
 /**
  * Create an IPC endpoint owned by the current thread
  *
- * All currently recognized flags will be deprecated.
- *
- * @param flags flags
- * @return IPC endpoint descriptor on success, negated error number on error
- *
+ * @param fd descriptor number assigned to new endpoint
+ * @return zero on success, negated error number on error
  */
 int create_endpoint(int fd) {
     process_t *process  = get_current_process();
@@ -63,7 +60,6 @@ int create_endpoint(int fd) {
     descriptor_t desc;
     desc.object = endpoint_object(endpoint);
     desc.flags  = DESC_FLAG_OWNER | object_type_endpoint->all_permissions;
-    desc.cookie = 0;
 
     descriptor_open(process, fd, &desc);
 

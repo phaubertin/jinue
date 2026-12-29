@@ -39,12 +39,12 @@ check_no_error
 
 check_no_warning
 
-echo "* Check the main thread tried to receive on the send-only descriptor"
-grep -F "Attempting to call jinue_receive() on the send-only descriptor." $LOG || fail
+echo "* Check the main thread tried to receive on the connection descriptor"
+grep -F "Attempting to call jinue_receive() on the connection descriptor." $LOG || fail
 
-echo "* Check errno was set to JINUE_EPERM"
-RESULT=`grep -F -A 1 "Attempting to call jinue_receive() on the send-only descriptor." $LOG`
-echo "$RESULT" | grep -F 'operation not permitted' || fail
+echo "* Check errno was set to JINUE_EBADF"
+RESULT=`grep -F -A 1 "Attempting to call jinue_receive() on the connection descriptor." $LOG`
+echo "$RESULT" | grep -F 'bad file descriptor' || fail
 
 echo "* Check client thread started and got the right argument"
 grep -F "Client thread is starting with argument: 0xb01dface" $LOG || fail

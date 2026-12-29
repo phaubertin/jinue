@@ -461,7 +461,6 @@ static void sys_mint(trapframe_t *trapframe) {
     mint_args.process   = get_descriptor(userspace_mint_args->process);
     mint_args.fd        = get_descriptor(userspace_mint_args->fd);
     mint_args.perms     = userspace_mint_args->perms;
-    mint_args.cookie    = userspace_mint_args->cookie;
     
     if(mint_args.process < 0) {
         set_return_value_or_error(trapframe, mint_args.process);
@@ -642,6 +641,25 @@ static void sys_detach_thread(trapframe_t *trapframe) {
     set_return_value_or_error(trapframe, retval);
 }
 
+static void sys_create_connection(trapframe_t *trapframe) {
+    int fd              = get_descriptor(msg_arg1(trapframe));
+    int endpoint        = get_descriptor(msg_arg2(trapframe));
+    uintptr_t cookie    = msg_arg3(trapframe);
+
+    if(fd < 0) {
+        set_return_value_or_error(trapframe, fd);
+        return;
+    }
+
+    if(endpoint < 0) {
+        set_return_value_or_error(trapframe, fd);
+        return;
+    }
+
+    int retval = create_connection(fd, endpoint, cookie);
+    set_return_value_or_error(trapframe, retval);
+}
+
 /**
  * System call dispatching function
  *
@@ -733,6 +751,9 @@ void handle_syscall(trapframe_t *trapframe) {
             break;
         case JINUE_SYS_DETACH_THREAD:
             sys_detach_thread(trapframe);
+            break;
+        case JINUE_SYS_CREATE_CONNECTION:
+            sys_create_connection(trapframe);
             break;
         default:
             sys_nosys(trapframe);

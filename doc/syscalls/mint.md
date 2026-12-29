@@ -2,27 +2,32 @@
 
 ## Description
 
-Create a descriptor referencing a kernel resource with specified permissions
-and cookie.
+Create a descriptor referencing a kernel resource with specified permissions.
 
 In order to use this function, the owner descriptor for a kernel resource must
-passed as an argument. The owner descriptor for a given kernel resource is the
-original descriptor to which the resource was bound when it was created through
-the relevant system call (e.g. [CREATE_ENDPOINT](create-endpoint) for an IPC
-endpoint). This function binds the same object to a new descriptor with
-customized permissions and cookie.
+be passed as an argument. The owner descriptor for a given kernel resource is
+the original descriptor to which the resource was bound when it was created
+through the relevant system call (e.g. [CREATE_ENDPOINT](create-endpoint) for
+an IPC endpoint). This function binds the same object to a new descriptor with
+customized permissions.
 
 The permissions that can be set on a descriptor depends on the type of kernel
 object it refers to. See the
 [flag definitions](../../include/jinue/shared/asm/permissions.h) for the
 numerical values of the various permission flags.
 
-If the owner descriptor refers to an IPC endpoint, the following permission
-flags can be specified:
+If the owner descriptor refers to an IPC connection, the following permission
+flag can be specified:
 
 | Name                  | Description           |
 |-----------------------|-----------------------|
 | JINUE_PERM_SEND       | Send messages         |
+
+If the owner descriptor refers to an IPC endpoint, the following permission
+flag can be specified:
+
+| Name                  | Description           |
+|-----------------------|-----------------------|
 | JINUE_PERM_RECEIVE    | Receive messages      |
 
 If the owner descriptor refers to a process, the following permission flags can
@@ -91,9 +96,6 @@ descriptor.
 permissions set appropriate for the type of kernel object the descriptor refers
 to. See the [flag definitions](../../include/jinue/shared/asm/permissions.h)
 for the numerical values of the permission flags.
-* `cookie` the cookie of the new descriptor. This parameter is only meaningful
-for references to IPC endpoints and can be set to anything, including zero, for
-other resource types.
 
 ## Return Value
 

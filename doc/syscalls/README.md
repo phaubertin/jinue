@@ -15,7 +15,7 @@
 | 6       | [SET_THREAD_LOCAL](set-thread-local.md)         | Set Thread-Local Storage (TLS)                        |
 | 7       | -                                               | Reserved                                              |
 | 8       | [GET_ADDRESS_MAP](get-address-map.md)           | Get memory address map                                |
-| 9       | [CREATE_ENDPOINT](create-endpoint.md)           | Create IPC endpoint                                   |
+| 9       | [CREATE_ENDPOINT](create-endpoint.md)           | Create an IPC endpoint                                |
 | 10      | [RECEIVE](receive.md)                           | Receive message                                       |
 | 11      | [REPLY](reply.md)                               | Reply to message                                      |
 | 12      | [EXIT_THREAD](exit-thread.md)                   | Terminate the current thread                          |
@@ -35,7 +35,8 @@
 | 26      | [GET_SET_SIGNAL_MASK](get-set-signal-mask.md)   | Get and/or set current thread's blocked signals set   |
 | 27      | [SET_SIGNAL_HANDLER](set-signal-handler.md)     | Set the current process' signal handling function     |
 | 28      | [DETACH_THREAD](detach-thread.md)               | Detach a thread                                       |
-| 29-4095 | -                                               | Reserved                                              |
+| 29      | [CREATE_CONNECTION](create-connection.md)       | Create an IPC connection                              |
+| 30-4095 | -                                               | Reserved                                              |
 | 4096+   | [SEND](send.md)                                 | Send a message                                        |
 
 #### Reserved Function Numbers
@@ -102,25 +103,32 @@ call was successful. A non-zero negative value indicates an error has occurred.
 contains an [error number](#error-reference). Otherwise, `arg1` is set to zero.
 * `arg2` and `arg3` are reserved and should be ignored.
 
+### Descriptors
+
+The system call interface uses descriptors to refer to kernel resources, such
+as threads, processes and IPC connections and endpoints. A descriptor, similar
+to a Unix
+[file descriptor](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_166),
+is a per-process unique, non-negative integer. It can be specified as an
+argument to system calls.
+
 ### Inter-Process Communication (IPC)
+
+![Dependencies](../images/connections-and-endpoints.png)
 
 The Jinue microkernel implements a synchronous message-passing mechanism for
 inter-process communication. The client thread uses the [SEND](send.md) system
-call to send a message to an IPC endpoint, which serves as a rendez-vous point
-for IPC. The server thread uses the [RECEIVE](receive.md) system call to receive
-a message from the IPC  endpoint, and then the [REPLY](reply.md) call to send
-the reply or the [REPLY_ERROR](reply-error.md) call to send an error code.
+call to send a message to an IPC connection. Each connection references an IPC
+endpoint, which serves as a rendez-vous point for IPC. The server thread uses
+the [RECEIVE](receive.md) system call to receive a message from an endpoint,
+and then the [REPLY](reply.md) call to send a reply to the client thread or the
+[REPLY_ERROR](reply-error.md) call to send an error code. Multiple connections
+can refer to a single endpoint, and each connection has a pointer-sized cookie
+set at creation. The cookie is passed along with the message, which allows the
+receiver thread to identify the connection that was used to send the message.
 
 System call function numbers 0 to 4095 inclusive are reserved by the microkernel
 for the functions it implements. Function numbers 4096 and up all invoke the
 [SEND](send.md) system call. The function number, in that context called the
 message number, is passed as part of the message, which allows a server thread
 to distinguish between multiple message types.
-
-### Descriptors
-
-The system call interface uses descriptors to refer to kernel resources, such as
-threads, processes and IPC endpoints. A descriptor, similar to a Unix
-[file descriptor](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_166),
-is a per-process unique, non-negative integer. It can be specified as an
-argument to system calls.

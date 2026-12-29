@@ -39,6 +39,8 @@ int await_thread(int fd);
 
 int close(int fd);
 
+int create_connection(int fd, int endpoint, uintptr_t cookie);
+
 int create_endpoint(int fd);
 
 int create_process(int fd);

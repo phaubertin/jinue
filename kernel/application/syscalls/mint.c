@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2024 Philippe Aubertin.
+ * Copyright (C) 2024-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -36,7 +36,6 @@
 #include <kernel/domain/entities/process.h>
 
 static int with_target_process(
-        process_t               *current,
         descriptor_t            *owner_desc,
         descriptor_t            *target_desc,
         const jinue_mint_args_t *args) {
@@ -60,7 +59,6 @@ static int with_target_process(
     descriptor_t dest_desc;
     dest_desc.object = owner_desc->object;
     dest_desc.flags  = args->perms;
-    dest_desc.cookie = args->cookie;
 
     descriptor_open(target, args->fd, &dest_desc);
 
@@ -94,7 +92,7 @@ static int with_owner(
         return status;
     }
 
-    status = with_target_process(current, owner_desc, &target_desc, args);
+    status = with_target_process(owner_desc, &target_desc, args);
 
     descriptor_unreference_object(&target_desc);
 

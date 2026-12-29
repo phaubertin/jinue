@@ -108,7 +108,6 @@ typedef struct {
     int         process;
     int         fd;
     int         perms;
-    uintptr_t   cookie;
 } jinue_mint_args_t;
 
 typedef struct {

@@ -64,6 +64,7 @@ sources.kernel.c = \
 	application/interrupts/spurious.c \
 	application/interrupts/tick.c \
 	application/syscalls/close.c \
+	application/syscalls/create_connection.c \
 	application/syscalls/create_endpoint.c \
 	application/syscalls/create_process.c \
 	application/syscalls/create_thread.c \
@@ -92,6 +93,7 @@ sources.kernel.c = \
 	domain/alloc/page_alloc.c \
 	domain/alloc/slab.c \
 	domain/alloc/vmalloc.c \
+	domain/entities/connection.c \
 	domain/entities/descriptor.c \
 	domain/entities/endpoint.c \
 	domain/entities/object.c \

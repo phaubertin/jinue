@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2024 Philippe Aubertin.
+ * Copyright (C) 2024-2026 Philippe Aubertin.
  * All rights reserved.
 
  * Redistribution and use in source and binary forms, with or without
@@ -30,6 +30,7 @@
  */
 
 #include <jinue/shared/asm/errno.h>
+#include <kernel/domain/entities/connection.h>
 #include <kernel/domain/entities/descriptor.h>
 #include <kernel/domain/entities/endpoint.h>
 #include <kernel/domain/entities/object.h>
@@ -50,7 +51,6 @@
 void descriptor_clear(descriptor_t *desc) {
     desc->flags     = DESC_STATE_FREE;
     desc->object    = NULL;
-    desc->cookie    = 0;
 }
 
 /**
@@ -248,8 +248,8 @@ void descriptor_free_reservation(process_t *process, int fd) {
 /**
  * Open a descriptor
  * 
- * This function assigns an object to a descriptor and sets its flags and
- * cookie. The object's reference count is incremented to reflect the new
+ * This function assigns an object to a descriptor and sets its permission
+ * flags. The object's reference count is incremented to reflect the new
  * reference by the descriptor. The object's open op is also called.
  * 
  * The descriptor must have been reserved with descriptor_reserve_unused() before
@@ -315,12 +315,34 @@ int descriptor_close(process_t *process, int fd) {
 }
 
 /**
+ * Get IPC connection referenced by descriptor
+ * 
+ * If the specified descriptor refers to an IPC connection, a pointer to that
+ * endpoint is returned. Otherwise, the function fails by returning NULL.
+ * 
+ * This function is typically called on a descriptor copy obtained by calling
+ * descriptor_access_object().
+ * 
+ * @param desc descriptor
+ * @return IPC connection on success, NULL on failure
+ */
+connection_t *descriptor_get_connection(descriptor_t *desc) {
+    object_header_t *object = desc->object;
+
+    if(object->type != object_type_connection) {
+        return NULL;
+    }
+
+    return (connection_t *)object;
+}
+
+/**
  * Get IPC endpoint referenced by descriptor
  * 
  * If the specified descriptor refers to an IPC endpoint, a pointer to that
  * endpoint is returned. Otherwise, the function fails by returning NULL.
  * 
- * This function is typically called on a descriptor copy obtain by calling
+ * This function is typically called on a descriptor copy obtained by calling
  * descriptor_access_object().
  * 
  * @param desc descriptor
@@ -342,7 +364,7 @@ endpoint_t *descriptor_get_endpoint(descriptor_t *desc) {
  * If the specified descriptor refers to a process, a pointer to that process
  * is returned. Otherwise, the function fails by returning NULL.
  * 
- * This function is typically called on a descriptor copy obtain by calling
+ * This function is typically called on a descriptor copy obtained by calling
  * descriptor_access_object().
  * 
  * @param desc descriptor
@@ -364,7 +386,7 @@ process_t *descriptor_get_process(descriptor_t *desc) {
  * If the specified descriptor refers to a thread, a pointer to that thread
  * is returned. Otherwise, the function fails by returning NULL.
  * 
- * This function is typically called on a descriptor copy obtain by calling
+ * This function is typically called on a descriptor copy obtained by calling
  * descriptor_access_object().
  * 
  * @param desc descriptor

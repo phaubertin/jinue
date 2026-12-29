@@ -55,7 +55,6 @@ static void set_descriptor(process_t *process, int fd, object_header_t *object) 
     descriptor_t desc;
     desc.object = object;
     desc.flags  = object->type->all_permissions;
-    desc.cookie = 0;
 
     descriptor_open(process, fd, &desc);
 }
