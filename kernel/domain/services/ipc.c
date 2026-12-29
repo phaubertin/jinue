@@ -235,6 +235,16 @@ int send_message(
 
     endpoint_t *endpoint = connection->endpoint;
 
+    if(endpoint == NULL) {
+        return -JINUE_EIO;
+    }
+
+    if(object_is_destroyed(endpoint_object(endpoint))) {
+        connection->endpoint = NULL;
+        object_sub_ref(&endpoint->header);
+        return -JINUE_EIO;
+    }
+
     spin_lock(&endpoint->lock);
 
     thread_t *receiver = list_dequeue(&endpoint->recv_list, thread_t, thread_list);

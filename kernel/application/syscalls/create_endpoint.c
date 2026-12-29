@@ -41,7 +41,6 @@
  *
  * @param fd descriptor number assigned to new endpoint
  * @return zero on success, negated error number on error
- *
  */
 int create_endpoint(int fd) {
     process_t *process  = get_current_process();

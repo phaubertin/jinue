@@ -80,9 +80,8 @@ static int with_endpoint_desc(
  *
  * @param fd descriptor number assigned to new connection
  * @param endpoint endpoint descriptor number
- * @param cookie cookie value set on ne connection
+ * @param cookie cookie value set on new connection
  * @return zero on success, negated error number on error
- *
  */
 int create_connection(int fd, int endpoint, uintptr_t cookie) {
     process_t *process = get_current_process();

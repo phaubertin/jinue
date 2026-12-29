@@ -120,8 +120,8 @@ The Jinue microkernel implements a synchronous message-passing mechanism for
 inter-process communication. The client thread uses the [SEND](send.md) system
 call to send a message to an IPC connection. Each connection references an IPC
 endpoint, which serves as a rendez-vous point for IPC. The server thread uses
-the [RECEIVE](receive.md) system call to receive a message from the endpoint,
-and then the [REPLY](reply.md) call to send a reply or the
+the [RECEIVE](receive.md) system call to receive a message from an endpoint,
+and then the [REPLY](reply.md) call to send a reply to the client thread or the
 [REPLY_ERROR](reply-error.md) call to send an error code. Multiple connections
 can refer to a single endpoint, and each connection has a pointer-sized cookie
 set at creation. The cookie is passed along with the message, which allows the
