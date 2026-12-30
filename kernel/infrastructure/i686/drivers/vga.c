@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -51,7 +51,7 @@ static console_t console;
 static log_reader_t log_reader;
 
 /** Write a value to the misc. output register.
- * 
+ *
  * @param value value to write in register
  */
 static void write_misc_out_reg(uint8_t value) {
@@ -59,7 +59,7 @@ static void write_misc_out_reg(uint8_t value) {
 }
 
 /** Read a value from the misc. output register.
- * 
+ *
  * @return register value
  */
 static uint8_t read_misc_out_reg(void) {
@@ -67,13 +67,13 @@ static uint8_t read_misc_out_reg(void) {
 }
 
 /** Write a value to one of the CRT Controller (CRTC) registers.
- * 
+ *
  * When writing to register index 3, this function automatically sets the test
  * bit (bit 7) that must be written to one.
- * 
+ *
  * When writing to register index 17 (0x11), this function automatically clears
  * bit 7 to unprotect CRTC registers witth indexes 0-7.
- * 
+ *
  * @param index index of register to write to
  * @param value value to write in register
  */
@@ -94,7 +94,7 @@ static void update_cursor_position(void) {
 }
 
 /** Map a log level to the appropriate VGA colour number.
- * 
+ *
  * @param loglevel the log level
  * @return VGA colour number
  */
@@ -123,10 +123,10 @@ static void initialize_registers(void) {
 }
 
 /** Logging callback function.
- * 
+ *
  * This function is registered as the logging callback function and is called
  * by the logging infrastructure for each logging event.
- * 
+ *
  * @param event logging event
 */
 static void do_log(const log_event_t *event) {
@@ -136,7 +136,7 @@ static void do_log(const log_event_t *event) {
 }
 
 /** Initialize VGA for logging.
- * 
+ *
  * @param config kernel configuration
  * @param bootinfo boot information structure
  */

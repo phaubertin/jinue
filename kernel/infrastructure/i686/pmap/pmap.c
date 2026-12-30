@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -76,7 +76,7 @@
 static pte_t *kernel_page_tables;
 
 /** Start of kernel page directory entries
- * 
+ *
  * This page directory is the one allocated by the setup code and the one for
  * the initial address space. It might get copied when creating other address
  * spaces. For this reason, and because we expect kernel mappings to be global,
@@ -91,7 +91,7 @@ static pte_t *kernel_page_directory;
 size_t entries_per_page_table;
 
 /** Large page size
- * 
+ *
  * 2MB if PAE is enabled
  * 4MB if PAE is disabled but PSE is supported
  * 4kB (fallback to normal page size) otherwise */
@@ -270,7 +270,7 @@ static paddr_t get_pte_paddr(const pte_t *pte) {
 }
 
 /** Reload the CR3 control register with its existing value
- * 
+ *
  * The register value remains unchanged but reloading CR3 it has the side
  * effect of invalidating all non-global TLB entries.
  */
@@ -297,7 +297,7 @@ static void initialize_pat(void) {
     /* Intel has two different erratas for PAT on specific CPU models where
      * the CPU might be confused about whether it should look at the upper
      * or lower four entries of the PAT.
-     * 
+     *
      * See:
      *  - Intel Pentium III Processor Specification Update (Document number
      *    244453-058, August 2007) Section "E27. Upper Four PAT Entries
@@ -305,7 +305,7 @@ static void initialize_pat(void) {
      *  - Intel Pentium 4 Processor Specification Update (Document number
      *    249199-057, December 2004) Section "N46. PAT Index MSB May Be
      *    Calculated Incorrectly" page 44.
-     * 
+     *
      * For this reason, let's only use the lower four entries and repeat
      * them in the upper four. For the lower four entries, we use the reset
      * values except we replace slot 1 from WT we don't need to WC we do
@@ -603,7 +603,7 @@ static pte_t *lookup_userspace_page_table(
  *
  * Argument prot should be either JINUE_PROT_NONE (no access) or any
  * combination of JINUE_PROT_READ, JINUE_PROT_WRITE and/or JINUE_PROT_EXEC.
- * 
+ *
  * Argument flags should be JINUE_MAP_NONE or a combination of the JINUE_MAP_xx
  * flags.
  *
@@ -649,7 +649,7 @@ static uint64_t map_arch_page_flags(int prot, int flags) {
  * Kernel page tables are pre-allocated during kernel initialization so this is
  * guaranteed to succeed. There is also no need to specify an address space
  * since kernel mappings are global.
- * 
+ *
  * If the address is above LARGE_PAGES_AREA_ADDR (i.e. in the large pages
  * mapping region), the mapping will use large pages if supported. Use the
  * machine_large_page_size() function to determine the size (and alignment
@@ -832,7 +832,7 @@ paddr_t machine_lookup_kernel_paddr(const void *addr) {
 }
 
 /** Get large page size in bytes
- * 
+ *
  * @return large page size in bytes
  */
 size_t machine_large_page_size(void) {

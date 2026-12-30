@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2024-2025 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -75,7 +75,7 @@ static const acpi_table_def_t table_defs[] = {
 
 /**
  * Scan a range of physical memory to find the RSDP
- * 
+ *
  * The start and end addresses must both be aligned on a 16-byte boundary.
  *
  * @param first1mb mapping of first 1MB of memory
@@ -101,10 +101,10 @@ static uint32_t scan_address_range(const addr_t first1mb, uint32_t from, uint32_
 
 /**
  * Scan memory for RSDP
- * 
+ *
  * The ranges where the RSDP can be located are defined in section 5.2.5.1 of
  * the ACPI Specification:
- * 
+ *
  * " OSPM finds the Root System Description Pointer (RSDP) structure by
  *   searching physical memory ranges on 16-byte boundaries for a valid Root
  *   System Description Pointer structure signature and checksum match as
@@ -133,7 +133,7 @@ static uint32_t scan_for_rsdp(const addr_t first1mb) {
 
 /**
  * Locate the ACPI RSDP in memory
- * 
+ *
  * @param first1mb mapping of first 1MB of memory
  */
 void find_acpi_rsdp(const addr_t first1mb) {
@@ -164,7 +164,7 @@ uint32_t acpi_get_rsdp_paddr(void) {
 
 /**
  * Detect presence of VGA
- * 
+ *
  * @return true if present, false otherwise
  */
 bool acpi_is_vga_present(void) {
@@ -174,7 +174,7 @@ bool acpi_is_vga_present(void) {
 
     /* From the description if bit 2 "VGA Not Present" of IAPC_BOOT_ARCH in Table
      * 5.11 of the ACPI Specification:
-     * 
+     *
      * " If set, indicates to OSPM that it must not blindly probe the VGA hardware
      *   (that responds to MMIO addresses A0000h-BFFFFh and IO ports 3B0h-3BBh and
      *   3C0h-3DFh) that may cause machine check on this system. If clear,
@@ -185,7 +185,7 @@ bool acpi_is_vga_present(void) {
 
 /**
  * Determine the physical address of each CPU's local APIC
- * 
+ *
  * @return address of local APIC, UNKNOWN_LOCAL_APIC_ADDR if unknown
  */
 paddr_t acpi_get_local_apic_address(void) {

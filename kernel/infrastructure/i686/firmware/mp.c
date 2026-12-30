@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2025-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -55,7 +55,7 @@ static struct  {
 
 /**
  * Validate the floating pointer structure
- * 
+ *
  * @param ptrst pointer to floating pointer structure candidate
  * @return true if valid, false otherwise
  */
@@ -74,14 +74,14 @@ static bool validate_pointer_structure(const mp_ptr_struct_t *ptrst) {
 
 /**
  * Validate the header of the configuration table
- * 
+ *
  * When this function is called, the configuration table is partially mapped,
  * so only the header fields can be validated. Specifically, the checksum
  * cannot be checked, so this needs to be done separately once the table is
  * fully mapped. One validation check performed by this function is that the
  * value in the base table size field is reasonable and we don't want to rely
  * on this value to map the full table before this is confirmed.
- * 
+ *
  * @param table pointer to configuration table candidate
  * @return true if valid, false otherwise
  */
@@ -99,7 +99,7 @@ static bool validate_configuration_table_header(const mp_conf_table_t *table) {
 
 /**
  * Scan a range of physical memory to find the floating pointer structure
- * 
+ *
  * The start and end addresses must both be aligned on a 16-byte boundary.
  *
  * @param first1mb mapping of first 1MB of memory
@@ -125,10 +125,10 @@ static uint32_t scan_address_range(const addr_t first1mb, uint32_t from, uint32_
 
 /**
  * Scan memory for the floating pointer structure
- * 
+ *
  * The ranges where the structures can be located are defined in section 4 of
  * the Multiprocessor Specification:
- * 
+ *
  * " a. In the first kilobyte of Extended BIOS Data Area (EBDA), or
  *   b. Within the last kilobyte of system base memory (e.g., 639K-640K for
  *      systems with 640 KB of base memory or 511K-512K for systems with 512 KB
@@ -165,12 +165,12 @@ static uint32_t scan_for_pointer_structure(const addr_t first1mb) {
 
 /**
  * Find the floating pointer structure in memory
- * 
+ *
  * At the stage of the boot process where this function is called, the memory
  * where the floating pointer structure can be located has to be mapped 1:1 so
  * a pointer to the floating pointer structure has the same value as its
  * physical address.
- * 
+ *
  * @param first1mb mapping of first 1MB of memory
  * @param paddr physical address of the structure, PADDR_NULL if not found
  */
@@ -180,7 +180,7 @@ void find_mp(const addr_t first1mb) {
 
 /**
  * Map the floating pointer structure
- * 
+ *
  * @param paddr physical address of the structure, PADDR_NULL if not found
  */
 static const mp_ptr_struct_t *map_pointer_structure(uint32_t paddr) {
@@ -200,7 +200,7 @@ static const mp_ptr_struct_t *map_pointer_structure(uint32_t paddr) {
 
 /**
  * Map the configuration table
- * 
+ *
  * @param ptrst pointer to mapped floating pointer structure, NULL if not found
  */
 static const mp_conf_table_t *map_configuration_table(const mp_ptr_struct_t *ptrst) {
@@ -266,7 +266,7 @@ void init_mp(void) {
 
 /**
  * Determine the physical address of each CPU's local APIC
- * 
+ *
  * @return address of local APIC, UNKNOWN_LOCAL_APIC_ADDR if unknown
  */
 paddr_t mp_get_local_apic_addr(void) {

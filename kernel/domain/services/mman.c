@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2025-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -71,7 +71,7 @@ static struct {
 
 /**
  * Map new pages to expand the last mapping in the mapping area.
- * 
+ *
  * @param paddr physical address of start, must be page-aligned
  * @param new_end new end of the expanded mapping, must be page aligned
  * @param prot protection flags
@@ -95,7 +95,7 @@ static void expand_mapping(paddr_t paddr, addr_t new_end, int prot, int flags) {
 
 /**
  * Unmap pages to shrink the last mapping in the mapping area.
- * 
+ *
  * @param new_end new end of the shrunk mapping, must be page aligned
  */
 static void shrink_mapping(addr_t new_end) {
@@ -112,17 +112,17 @@ static void shrink_mapping(addr_t new_end) {
 
 /**
  * Permanently map memory in the kernel's mapping area
- * 
+ *
  * Sufficient virtual memory is allocated in the mapping area, which ranges
  * from MAPPING_AREA_ADDR to MAPPING_AREA_END. This function panics if
  * sufficient virtual memory cannot be allocated in this range.
- * 
+ *
  * There are no alignment requirements: this function takes care of aligning
  * the mapping on page boundaries.
- * 
+ *
  * This function is not thread safe and is intended to be called only during
  * kernel initialization.
- * 
+ *
  * @param paddr address to memory map
  * @param size size of memory to map, cannot be zero
  * @param prot protection flags
@@ -155,7 +155,7 @@ void *map_in_kernel(paddr_t paddr, size_t size, int prot, int flags) {
 
 /**
  * Resize mapping established by the latest call to map_in_kernel()
- * 
+ *
  * @param size size of memory to map, cannot be zero
  */
 void resize_map_in_kernel(size_t size) {
@@ -183,7 +183,7 @@ void resize_map_in_kernel(size_t size) {
 
 /**
  * Undo (unmap) the mapping established by the latest call to map_in_kernel()
- * 
+ *
  * @param addr address returned by map_in_kernel() for the mapping being undone
  */
 void undo_map_in_kernel(void) {

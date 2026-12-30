@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -77,7 +77,7 @@ void *page_alloc(void) {
  *
  * Pages freed by calling this function become available to be allocated by the
  * page_alloc() function.
- * 
+ *
  * This function can be used to free pages allocated by page_alloc() or to
  * reclaim pages allocated during kernel initialization by boot_page_alloc() or
  * boot_page_alloc_n().

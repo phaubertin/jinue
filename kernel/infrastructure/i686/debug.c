@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -41,16 +41,16 @@
 #include <string.h>
 
 /** Print information about a code address
- * 
+ *
  * Prints the address, the name of the function and the offset from the start
  * of the function, e.g.
- * 
+ *
  *  0xc000cfd6 (handle_trap+22)
  *
  * If the address is not recognized, the output looks like this:
- * 
+ *
  *  0x00001234 (unknown)
- * 
+ *
  * @param addr the address
  * @return the function name, or NULL if not found
  */
@@ -78,9 +78,9 @@ static const char *print_symbol(addr_t addr) {
 }
 
 /** Dump the call stack
- * 
+ *
  * Example output:
- * 
+ *
  *  Call stack dump:
  *    0xc0005aea (panic+106)
  *    0xc000cfb4 (handle_interrupt+260)
@@ -141,7 +141,7 @@ void machine_dump_call_stack(void) {
          * points to handle_trap()'s stack frame.  It is it's return address,
          * so an address in its caller, that has been mapped to the name
          * "interrupt_entry" above.
-         * 
+         *
          * The first argument to handle_trap() is the trap frame. */
         const trapframe_t *trapframe = get_first_pointer_arg(frameptr);
 

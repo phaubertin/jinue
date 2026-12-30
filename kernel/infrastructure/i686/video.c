@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -36,7 +36,7 @@
 #include <inttypes.h>
 
 /** Map the video type to a human-readable string representation
- * 
+ *
  * @param video_type video type ID
  * @return human-readable string
  */
@@ -54,7 +54,7 @@ static const char *video_type_string(int video_type) {
 }
 
 /** Map the pixel format to a human-readable string representation
- * 
+ *
  * @param pixel_format pixel format ID
  * @return human-readable string
  */
@@ -75,7 +75,7 @@ static const char *pixel_format_string(int pixel_format) {
 
 /**
  * Log video format information
- * 
+ *
  * @param bootinfo Boot information structure
  */
 void dump_video_information(const bootinfo_t *bootinfo) {

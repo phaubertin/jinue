@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2024 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -40,7 +40,7 @@
 
 /**
  * Set up a predefined descriptor for the user space loader
- * 
+ *
  * @param process user space loader process
  * @param fd descriptor number
  * @param object object the descriptor will reference
@@ -61,7 +61,7 @@ static void set_descriptor(process_t *process, int fd, object_header_t *object) 
 
 /**
  * Initialize the predefined descriptors for the user space loader
- * 
+ *
  * @param process user space loader process
  * @param thread initial thread
  */
@@ -72,18 +72,18 @@ static void initialize_descriptors(process_t *process, thread_t *thread) {
 
 /**
  * Load an executable file into a new process and prepare the initial thread
- * 
+ *
  * This function is intended to load the user space loader binary, and any
  * other program will be loaded from user space. The executable file must be
  * a static binary.
- * 
+ *
  * This function sets up the loadable segments into the process address space
  * and prepares the initial thread with the proper entry point and stack
  * address. In addition, it also sets up two predefined descriptors: one that
  * refers to the process and another one to the thread. These descriptors have
  * the same purpose and descriptor numbers as two of the descriptors set up for
  * the initial process by the user space loader (see doc/init-process.md).
- * 
+ *
  * @param process user space loader process in which to load the executable
  * @param thread initial thread
  * @param exec_file executable binary file

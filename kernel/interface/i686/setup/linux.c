@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2025-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -41,7 +41,7 @@
 
 /**
  * Copy the command line string
- * 
+ *
  * @param bootinfo boot information structure
  * @param linux_boot_params Linux x86 boot protocol real-mode kernel header
  */
@@ -68,7 +68,7 @@ static void copy_cmdline(bootinfo_t *bootinfo, const linux_boot_params_t linux_b
 
 /**
  * Copy the ACPI (aka. e820) address map
- * 
+ *
  * @param bootinfo boot information structure
  * @param linux_boot_params Linux x86 boot protocol real-mode kernel header
  */
@@ -86,10 +86,10 @@ static void copy_acpi_address_map(bootinfo_t *bootinfo, const linux_boot_params_
 
 /**
  * Identify the pixel format from Linux "screen info" video format information
- * 
+ *
  * Must be called with a screen information structure for a framebuffer video
  * format (EFI or VBE, not text).
- * 
+ *
  * @param screen_info Linux boot protocol "screen info" structure
  * @return pixel format ID, -1 if format is unsupported
  */
@@ -125,10 +125,10 @@ static int identify_pixel_format(const linux_screen_info_t *screen_info) {
 }
 
 /** Set video information
- * 
+ *
  * This function maps information about the current video format passed by the
  * bootloader through the "screen information" structure.
- * 
+ *
  * @param bootinfo boot information structure
  * @param linux_boot_params Linux x86 boot protocol real-mode kernel header
  */

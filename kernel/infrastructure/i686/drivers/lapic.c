@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2025-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -47,7 +47,7 @@ static void *mmio_addr;
 
 /**
  * Get pointer to a memory-mapped 32-bit local APIC register
- * 
+ *
  * @param offset register offset
  * @return pointer to register
  */
@@ -57,7 +57,7 @@ static inline volatile uint32_t *apic_register(int offset) {
 
 /**
  * Read a 32-bit value from a local APIC register
- * 
+ *
  * @param offset register offset
  * @return value read from register
  */
@@ -67,7 +67,7 @@ static uint32_t read_register(int offset) {
 
 /**
  * Write a 32-bit value to a local APIC register
- * 
+ *
  * @param offset register offset
  * @param value value to write
  */
@@ -93,7 +93,7 @@ static void map_registers(void) {
 
 /**
  * Check the version of the local APIC
- * 
+ *
  * Panic if local API version < 16 (0x10).
  */
 static void check_version(void) {
@@ -115,7 +115,7 @@ static void check_version(void) {
 
 /**
  * Set the local APIC timer divider
- * 
+ *
  * @param divider divider (power of two in range 1..128)
  */
 static void set_divider(int divider) {
@@ -188,7 +188,7 @@ void local_apic_init(void) {
      * by software compared to when it is disabled in its reset/power-up state.
      * Notably, if it has been disabled by software, as we do here by toggling
      * the flag, it must be enabled before any other vector can be unmasked.
-     * 
+     *
      * See section 12.4.7.2 of the Intel 64 and IA-32 Architectures Software
      * Developer’s Manual Volume 3 (3A, 3B, 3C, & 3D): System Programming
      * Guide. */

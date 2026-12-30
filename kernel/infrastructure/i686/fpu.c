@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -77,7 +77,7 @@ uint32_t mxcsr_mask;
 
 /**
  * Read the value of MXCSR_MASK
- * 
+ *
  * The Intel SDM requires us to actually call the FXSAVE instruction to
  * determine the value of MXCSR_MASK. See volume 1 section 11.6.6
  * "Guidelines for Writing to the MXCSR Register".
@@ -145,7 +145,7 @@ void initialize_fpu(void) {
 
 /**
  * Initialize a thread's FPU save/restore area
- * 
+ *
  * @param thread the thread
  */
 void prepare_fpu_area(thread_t *thread) {
@@ -173,22 +173,22 @@ void prepare_fpu_area(thread_t *thread) {
 
 /**
  * Set a thread as using the FPU
- * 
+ *
  * We use a lazy initialization scheme where the very first time a thread uses
  * the FPU, it is marked as using the FPU, which makes it subject to FPU state
  * save/restore on context switches. If a thread never uses the FPU, its FPU
  * state never has to be saved or restored.
- * 
+ *
  * CVE-2018-3665: recent Intel CPUs leak FPU state through speculative
  * execution. On these CPUs, if a thread isn't using the FPU, we always restore
  * the FPU state after a context switch but never save it (we "restore" the
  * initialization state).
- * 
+ *
  * CPU errata ICL012, ICL013, ICL017: some Intel CPUs mistakenly trigger a #NM
  * exception in situations where they should trigger a #UD exception instead.
  * This function, which is called by the exception handler, detects the
  * situation and lets the caller know.
- * 
+ *
  * @param thread the thread
  * @return true on success, false if thread was already marked as using the FPU
  */
@@ -211,7 +211,7 @@ bool use_fpu(thread_t *thread) {
 
 /**
  * Save the current FPU state to specified destination buffer
- * 
+ *
  * @param dest address where to save state
 */
 static void do_save_state(void *dest) {
@@ -225,7 +225,7 @@ static void do_save_state(void *dest) {
 
 /**
  * Restore the FPU state from the specified source buffer
- * 
+ *
  * @param src address from where to restore state
  */
 static void do_restore_state(const void *src) {
@@ -239,9 +239,9 @@ static void do_restore_state(const void *src) {
 
 /**
  * Save the FPU state of a thread
- * 
+ *
  * This function is called just before switching to another thread.
- * 
+ *
  * @param thread the thread
  */
 void save_fpu_state(thread_t *thread) {
@@ -271,7 +271,7 @@ void save_fpu_state(thread_t *thread) {
 
 /**
  * Restore the FPU state of the current thread
- * 
+ *
  * This function is called just before returning to user space.
  */
 void restore_fpu_state(void) {
@@ -307,9 +307,9 @@ void restore_fpu_state(void) {
 
 /**
  * Get the format type of the saved FPU state
- * 
+ *
  * Used by the signal state save/restore code.
- * 
+ *
  * @return format type
  */
 int get_fpu_fpregs_type(void) {
@@ -318,9 +318,9 @@ int get_fpu_fpregs_type(void) {
 
 /**
  * Get the size of the saved FPU state
- * 
+ *
  * Used by the signal state save/restore code.
- * 
+ *
  * @return FPU state size
  */
 size_t get_fpu_fpregs_size(void) {
@@ -329,10 +329,10 @@ size_t get_fpu_fpregs_size(void) {
 
 /**
  * Save FPU state before handling signal
- * 
+ *
  * The signal delivering code is responsible for allocating a buffer of the
  * right size, which is the size returned by get_fpu_fpregs_size().
- * 
+ *
  * @param dest buffer where to save the state
  */
 void save_fpu_fpregs_for_signal(void *dest) {
@@ -347,7 +347,7 @@ void save_fpu_fpregs_for_signal(void *dest) {
      * nothing because the kernel not saving/restoring FPU state for threads
      * not using the FPU is an internal optimization that we do not want to
      * make visible to user space.
-     * 
+     *
      * Not saving anything wouldn't be great for this reason, saving the actual
      * current FPU state would be much worse because it might be the FPU state
      * of a thread from another process. */
@@ -362,7 +362,7 @@ void save_fpu_fpregs_for_signal(void *dest) {
 
 /**
  * Restore FPU state after handling signal
- * 
+ *
  * @param src buffer from where to restore the state
  */
 void restore_fpu_fpregs_for_signal(const void *src) {

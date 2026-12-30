@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2022-2025 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -1014,7 +1014,7 @@ size_t cmdline_count_environ(const char *cmdline) {
 
 /**
  * Report the command line in the logs
- * 
+ *
  * Wrap lines so the command line is not truncated. When wrapping, make a
  * reasonable effort to not break individual options.
  *

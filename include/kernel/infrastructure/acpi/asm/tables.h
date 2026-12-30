@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2025 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -225,7 +225,7 @@
  *
  * These flags are identical to the equivalent ones from version 1.4 of Intel's
  * MultiProcessor Specification.
- * 
+ *
  * These flags are described in table 5.26 of the ACPI specification. They are
  * set in the flags field of the following structures in the MADT:
  *  - Interrupt Source Override Structure (type 2)

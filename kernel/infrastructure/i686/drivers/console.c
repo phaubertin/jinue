@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -34,7 +34,7 @@
  * this file is the actual VGA hardware buffer at 0xb8000 while, for the
  * framebuffer driver, it is a temporary text buffer that is then used as the
  * for rendering the characters in the video framebuffer.
- * 
+ *
  * The format is imposed by VGA, i.e. two bytes per character where the first
  * byte is the character code and the second byte is the colour. */
 
@@ -49,7 +49,7 @@
 #include <stdint.h>
 
 /** Initialize the console configuration and state
- * 
+ *
  * @param console the console state structure
  * @param buffer pointer to the buffer, mapped
  * @param width screen width in characters
@@ -74,10 +74,10 @@ void initialize_console(
 }
 
 /** Allocate text buffer and initialize the console configuration and state
- * 
+ *
  * The text buffer is allocated using the boot-time page allocator, so this
  * function must only be called during boot-time initialization.
- * 
+ *
  * @param console the console state structure
  * @param boot_alloc boot-time memory allocator
  * @param width screen width in characters
@@ -99,7 +99,7 @@ void allocate_console(
 }
 
 /** Erase the console and set position to home
- * 
+ *
  * @param console the console state structure
  */
 void erase_console(console_t *console) {
@@ -117,7 +117,7 @@ void erase_console(console_t *console) {
 }
 
 /** Perform wrapping if current column is out of the screen
- * 
+ *
  * @param console the console state structure
  */
 static void wrap_text(console_t *console) {
@@ -130,7 +130,7 @@ static void wrap_text(console_t *console) {
 }
 
 /** Scroll if current row is out of the screen
- * 
+ *
  * @param console the console state structure
  */
 static void scroll_text(console_t *console) {
@@ -155,7 +155,7 @@ static void scroll_text(console_t *console) {
 }
 
 /** Write a character to the console text buffer
- * 
+ *
  * @param console console state structure
  * @param c character to write
  * @param colour colour number
@@ -194,7 +194,7 @@ static void write_character(console_t *console, char c, uint8_t colour) {
 }
 
 /** Write a string to the console text buffer
- * 
+ *
  * @param console console state structure
  * @param str string to write
  * @param length length of the string

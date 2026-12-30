@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2025-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -66,7 +66,7 @@ static bootinfo_t *create_bootinfo(const linux_boot_params_t linux_boot_params) 
 
 /**
  * Adjust pointers in the boot information structure
- * 
+ *
  * The pointers originally contain the physical address for use before paging
  * is enabled. This function adds the proper offset so they point to the kernel
  * virtual address space.
@@ -93,7 +93,7 @@ static void adjust_bootinfo_pointers(bootinfo_t **bootinfo) {
 
 /**
  * Orchestrate setup
- * 
+ *
  * @param alloc_ptr allocation pointer, i.e. where to allocate memory
  * @param heap_ptr pointer to boot heap (for small allocations)
  * @param linux_boot_params Linux x86 boot protocol real-mode kernel header

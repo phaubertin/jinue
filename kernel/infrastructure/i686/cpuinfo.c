@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -65,7 +65,7 @@ typedef struct {
 
 /**
  * Update CPU information with features enumerated by setup code
- * 
+ *
  * @param cpuinfo structure in which to set the feature flags (OUT)
  * @param bootinfo boot information structure
  */
@@ -92,7 +92,7 @@ static void enumerate_bootinfo_features(cpuinfo_t *cpuinfo, const bootinfo_t *bo
 
 /**
  * Fill the provided leafs structure by calling the CPUID instruction
- * 
+ *
  * @param leafs CPUID leafs structure (OUT)
  */
 static void get_cpuid_leafs(cpuid_leafs_set *leafs) {
@@ -184,7 +184,7 @@ static void get_cpuid_leafs(cpuid_leafs_set *leafs) {
 
 /**
  * Identify the CPU family, model and stepping
- * 
+ *
  * @param cpuinfo structure in which to set the information (OUT)
  * @param leafs CPUID leafs structure filled by a call to get_cpuid_leafs()
  */
@@ -207,10 +207,10 @@ static void identify_model(cpuinfo_t *cpuinfo, const cpuid_leafs_set *leafs) {
 
 /**
  * Detect whether the CPU supports the SYSENTER fast system call instruction
- * 
+ *
  * Sets the CPU_FEATURE_SYSENTER feature flag if the SYSENTER instruction is
  * supported.
- * 
+ *
  * @param cpuinfo structure in which to set the feature flag (OUT)
  * @param leafs CPUID leafs structure filled by a call to get_cpuid_leafs()
  */
@@ -221,7 +221,7 @@ static void detect_sysenter_instruction(cpuinfo_t *cpuinfo, const cpuid_leafs_se
 
     /* See the description of the SYSENTER instruction in the Intel® 64 and
      * IA-32 Architectures Software Developer’s Manual Volume 2:
-     * 
+     *
      * " An operating system that qualifies the SEP flag must also qualify the
      *   processor family and model to ensure that the SYSENTER/SYSEXIT
      *   instructions are actually present. For example:
@@ -232,7 +232,7 @@ static void detect_sysenter_instruction(cpuinfo_t *cpuinfo, const cpuid_leafs_se
      *              ELSE
      *                  SYSENTER/SYSEXIT_Supported; FI;
      *      FI;
-     * 
+     *
      *   When the CPUID instruction is executed on the Pentium Pro processor
      *   (model 1), the processor returns a the SEP flag as set, but does not
      *   support the SYSENTER/SYSEXIT instructions. "
@@ -248,10 +248,10 @@ static void detect_sysenter_instruction(cpuinfo_t *cpuinfo, const cpuid_leafs_se
 
 /**
  * Detect whether the CPU supports the SYSCALL fast system call instruction
- * 
+ *
  * Sets the CPU_FEATURE_SYSCALL feature flag if the SYSCALL instruction is
  * supported.
- * 
+ *
  * @param cpuinfo structure in which to set the feature flag (OUT)
  * @param leafs CPUID leafs structure filled by a call to get_cpuid_leafs()
  */
@@ -259,11 +259,11 @@ static void detect_syscall_instruction(cpuinfo_t *cpuinfo, const cpuid_leafs_set
     /* The SYSCALL/SYSRET instructions were defined as part of AMD64 and are
      * supported in (64-bit) long mode by all processors that support long
      * mode.
-     * 
+     *
      * AMD processors that support these instructions support them in (32-bit)
      * protected mode as well whereas Intel processors only support them in
      * long mode.
-     * 
+     *
      * I think it is safe to assume Hygon processors behave the same as AMD
      * since they are derived from AMD designs but I haven't tested this and
      * haven't seen relevant documentation. */
@@ -278,10 +278,10 @@ static void detect_syscall_instruction(cpuinfo_t *cpuinfo, const cpuid_leafs_set
 
 /**
  * Enumerate CPU features
- * 
+ *
  * This function detects various features that may be supported by the CPU and
  * sets feature flag in the CPU information structure accordingly.
- * 
+ *
  * @param cpuinfo structure in which to set the feature flags (OUT)
  * @param leafs CPUID leafs structure filled by a call to get_cpuid_leafs()
  */
@@ -327,7 +327,7 @@ static void enumerate_features(cpuinfo_t *cpuinfo, const cpuid_leafs_set *leafs)
 
 /**
  * Identify the hypervisor
- * 
+ *
  * @param cpuinfo structure in which to set the hypervisor ID (OUT)
  * @param leafs CPUID leafs structure filled by a call to get_cpuid_leafs()
  */
@@ -392,10 +392,10 @@ typedef enum {
 
 /**
  * Clean the CPU brand string
- * 
+ *
  * Remove leading and trailing whitespace characters, coalesce sequences of
  * whitespace charaters and remove non-printable characters.
- * 
+ *
  * @param buffer string buffer containing brand string
  */
 static void clean_brand_string(char *buffer) {
@@ -440,9 +440,9 @@ static void clean_brand_string(char *buffer) {
 
 /**
  * Get the CPU brand string
- * 
+ *
  * Sets an empty string if the brand string cannot be retrieved.
- * 
+ *
  * @param cpuinfo structure in which to set the brand string (OUT)
  * @param leafs CPUID leafs structure filled by a call to get_cpuid_leafs()
  */
@@ -475,9 +475,9 @@ static void get_brand_string(cpuinfo_t *cpuinfo, const cpuid_leafs_set *leafs) {
 
 /**
  * Identify the data cache alignment
- * 
+ *
  * Defaults to 32 if the data cache alignment is not reported by the CPUID instruction.
- * 
+ *
  * @param cpuinfo structure in which to set the cache alignment (OUT)
  * @param leafs CPUID leafs structure filled by a call to get_cpuid_leafs()
  */
@@ -493,7 +493,7 @@ static void identify_dcache_alignment(cpuinfo_t *cpuinfo, const cpuid_leafs_set 
 
 /**
  * Identify the number of bits of physical addresses
- * 
+ *
  * @param cpuinfo structure in which to set the number of address bits (OUT)
  * @param leafs CPUID leafs structure filled by a call to get_cpuid_leafs()
  */
@@ -509,7 +509,7 @@ static void identify_maxphyaddr(cpuinfo_t *cpuinfo, const cpuid_leafs_set *leafs
 
 /**
  * Detect whether CPU may be vulnerable to CVE-2018-3665
- * 
+ *
  * @param cpuinfo CPU information structure
  */
 static void detect_cve2018_3665(cpuinfo_t *cpuinfo) {
@@ -547,7 +547,7 @@ static void detect_cve2018_3665(cpuinfo_t *cpuinfo) {
 
 /**
  * Identify which CPU workarounds need to be enabled
- * 
+ *
  * @param cpuinfo CPU information structure
  */
 static void identify_workarounds(cpuinfo_t *cpuinfo) {
@@ -556,7 +556,7 @@ static void identify_workarounds(cpuinfo_t *cpuinfo) {
 
 /**
  * Log a string representation of the CPU feature flags
- * 
+ *
  * @param cpuinfo CPU information structure
  */
 static void dump_features(const cpuinfo_t *cpuinfo) {
@@ -580,7 +580,7 @@ static void dump_features(const cpuinfo_t *cpuinfo) {
 
 /**
  * Log a string representation of the enabled CPU workarounds
- * 
+ *
  * @param cpuinfo CPU information structure
  */
 static void dump_workarounds(const cpuinfo_t *cpuinfo) {
@@ -593,7 +593,7 @@ static void dump_workarounds(const cpuinfo_t *cpuinfo) {
 
 /**
  * Return the name of the CPU vendor
- * 
+ *
  * @param cpuinfo CPU information structure
  * @return CPU vendor name string
  */
@@ -618,7 +618,7 @@ static const char *get_vendor_string(const cpuinfo_t *cpuinfo) {
 
 /** 
  * Return the name of the hypervisor
- * 
+ *
  * @param cpuinfo CPU information structure
  * @return Name of hypervisor
  */
@@ -645,7 +645,7 @@ static const char *get_hypervisor_string(const cpuinfo_t *cpuinfo) {
 
 /**
  * Log the contents of the CPU information structure
- * 
+ *
  * @param cpuinfo CPU information structure
  */
 static void dump_cpu_info(const cpuinfo_t *cpuinfo) {
@@ -736,7 +736,7 @@ void detect_cpu_features(const bootinfo_t *bootinfo) {
 
 /**
  * Get the data cache alignment of the BSP
- * 
+ *
  * @return data cache alignment in bytes
  */
 unsigned int machine_get_cpu_dcache_alignment(void) {
@@ -745,14 +745,14 @@ unsigned int machine_get_cpu_dcache_alignment(void) {
 
 /**
  * Determine whether the CPU supports the specified feature
- * 
+ *
  * Use the CPU_FEATURE_... constants for the mask arguments. A bitwise or of
  * multiple of these constants is allowed, in which case this function will
  * return true only if all the specified features are supported.
- * 
+ *
  * This function returns whether the boot CPU supports the specified feature.
  * However, all CPUs should support the same feature set.
- * 
+ *
  * @param mask feature(s) for which to check support
  * @return true if feature is supported, false otherwise
  */
@@ -762,14 +762,14 @@ bool cpu_has_feature(uint32_t mask) {
 
 /**
  * Determine whether the CPU needs the workaround
- * 
+ *
  * Use the CPU_WORKAROUND_... constants for the mask arguments. A bitwise or of
  * multiple of these constants is allowed, in which case this function will
  * return true only if at least one of the specified workarounds is needed.
- * 
+ *
  * This function returns whether the boot CPU requires the specified
  * workaround. However, all CPUs should need the same workarounds.
- * 
+ *
  * @param mask workaround(s) for which to check is required
  * @return true if workaround is required, false otherwise
  */
@@ -779,10 +779,10 @@ bool cpu_needs_workaround(uint32_t mask) {
 
 /**
  * Determine the width of physical addresses in bits
- * 
+ *
  * This function returns the information for the boot CPU. However, all CPUs
  * should support the same feature set.
- * 
+ *
  * @return the width of physical addresses in bits
  */
 unsigned int cpu_phys_addr_width(void) {
@@ -791,7 +791,7 @@ unsigned int cpu_phys_addr_width(void) {
 
 /**
  * Determine the ID of the hypervisor, if any
- * 
+ *
  * @return hypervisor ID
  */
 int get_hypervisor_id(void) {

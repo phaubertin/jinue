@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -238,11 +238,11 @@ static addr_t get_at_phdr(const Elf32_Ehdr *ehdr) {
 
 /**
  * Map the protection flags
- * 
+ *
  * Maps the protection flags in a program headers' p_flags member to the
  * JINUE_PROT_READ, JINUE_PROT_WRITE and/or JINUE_PROT_EXEC protection
  * flags.
- * 
+ *
  * @param p_flags flags
  * @return start of stack in loader address space
  *
@@ -267,7 +267,7 @@ static int map_protection_flags(Elf32_Word p_flags) {
 
 /**
  * Load the loadable (PT_LOAD) segments from the ELF binary
- * 
+ *
  * @param elf_info ELF information structure (output)
  * @param ehdr ELF header
  * @param process process in which to load the binary
@@ -535,7 +535,7 @@ static const char *elf_file_bytes(const Elf32_Ehdr *ehdr) {
 
 /**
  * Get an ELF section header by index
- * 
+ *
  * No bound check is performed. It is the caller's responsibility to ensure
  * 0 <= index < ehdr->e_shnum.
  *

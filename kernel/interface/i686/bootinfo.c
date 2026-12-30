@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -40,7 +40,7 @@ bootinfo_t *bootinfo;
 
 /**
  * Get the boot information structure
- * 
+ *
  * @return boot information structure
  */
 const bootinfo_t *get_bootinfo(void) {
@@ -49,7 +49,7 @@ const bootinfo_t *get_bootinfo(void) {
 
 /**
  * Check the presence and signature of the boot information structure
- * 
+ *
  * @param bootinfo boot information structure
  * @return NULL on success, error string otherwise
  */
@@ -71,7 +71,7 @@ static const char *check_structure(const bootinfo_t *bootinfo) {
 
 /**
  * Check the alignment of the kernel image and ELF file
- * 
+ *
  * @param bootinfo boot information structure
  * @return NULL on success, error string otherwise
  */
@@ -93,7 +93,7 @@ static const char *check_kernel_alignment(const bootinfo_t *bootinfo) {
 
 /**
  * Validate the boot information structure
- * 
+ *
  * @param panic_on_failure whether to panic if the structure is invalid
  * @return true if valid, false otherwise
  */

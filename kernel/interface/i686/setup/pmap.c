@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2025-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -51,7 +51,7 @@ struct pte_t {
 
 /**
  * Allocate initial non-PAE page tables and page directory
- * 
+ *
  * @param bootinfo boot information structure
  */
 void allocate_page_tables(bootinfo_t *bootinfo) {
@@ -65,7 +65,7 @@ void allocate_page_tables(bootinfo_t *bootinfo) {
      * supported, this region becomes a normal mapping region (i.e. we fall
      * back to normal 4kB pages) so we allocate page tables for the whole
      * kernel address space.
-     * 
+     *
      * The PSE feature flag indicates support for 4MB large pages in legacy
      * 32-bit paging mode. If PAE is supported, then 2MB large pages are
      * supported (in PAE paging mode, which we always enable if supported). */
@@ -94,7 +94,7 @@ void allocate_page_tables(bootinfo_t *bootinfo) {
 
 /**
  * Clear consecutive page table entries
- * 
+ *
  * @param use_pae whether PAE is enabled
  * @param table first page table entry of table
  * @param offset index of first entry to clear from start of table
@@ -119,7 +119,7 @@ static pte_t *clear_ptes(bool use_pae, pte_t *table, size_t offset, size_t n) {
 
 /**
  * Initialize consecutive page table entries to map consecutive memory
- * 
+ *
  * @param use_pae whether PAE is enabled
  * @param table start of table
  * @param offset index of first entry to map from start of table
@@ -149,7 +149,7 @@ static pte_t *map_linear(bool use_pae, pte_t *table, size_t offset, size_t n, ui
 
 /**
  * Get the Page Directory Pointer Table (PDPT)
- * 
+ *
  * @param bootinfo boot information structure
  * @return pointer to PDPT
  */
@@ -159,7 +159,7 @@ static inline uint64_t *get_pdpt(const bootinfo_t *bootinfo) {
 
 /**
  * Initialize the page tables
- * 
+ *
  * @param bootinfo boot information structure
  */
 void initialize_page_tables(bootinfo_t *bootinfo, const data_segment_t *data_segment) {
@@ -262,20 +262,20 @@ void initialize_page_tables(bootinfo_t *bootinfo, const data_segment_t *data_seg
 
 /**
  * Create temporary mappings for enabling paging
- * 
+ *
  * This function creates 1:1 mappings for the kernel image and initial memory
  * allocations so execution can continue once paging is enabled while some
  * pointers, including the stack and instruction pointers, still have their
  * paging disabled/physical address value. The pointers get adjusted and then
  * cleanup_after_paging() removes theses temporary mappings.
- * 
+ *
  * This function allocates a few page tables for the temporary mappings but
  * these page tables are discarded once the temporary mappings are no longer
  * needed.
- * 
+ *
  * alloc_pages() must not be called between this function and the matching call
  * to cleanup_after_paging().
- * 
+ *
  * @param bootinfo boot information structure
  */
 void prepare_for_paging(bootinfo_t *bootinfo) {
@@ -365,7 +365,7 @@ void prepare_for_paging(bootinfo_t *bootinfo) {
 
 /**
  * Remove the mapping created by prepare_for_paging()
- * 
+ *
  * @param bootinfo boot information structure
  */
 void cleanup_after_paging(const bootinfo_t *bootinfo) {

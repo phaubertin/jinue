@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2019-2024 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -36,7 +36,7 @@
 
 /**
  * Initialize the Task State Segment (TSS) in a per-CPU structure
- * 
+ *
  * @param percpu per-CPU structure (OUT)
  */
 static void initialize_tss(percpu_t *percpu) {
@@ -54,7 +54,7 @@ static void initialize_tss(percpu_t *percpu) {
     
     /* From Intel 64 and IA-32 Architectures Software Developer's Manual Volume
      * 3 System Programming Guide chapter 16.5:
-     * 
+     *
      * " If the I/O bit map base address is greater than or equal to the TSS
      *   segment limit, there is no I/O permission map, and all I/O instructions
      *   generate exceptions when the CPL is greater than the current IOPL. " */
@@ -63,11 +63,11 @@ static void initialize_tss(percpu_t *percpu) {
 
 /**
  * Initialize a Global Descriptor Table (GDT) entry for a code or data segment
- * 
+ *
  * The type argument should be set to the bitwise OR of the following:
  * - SEG_TYPE_CODE (code segment) or SEG_TYPE_DATA (data segment)
  * - SEG_FLAG_KERNEL (kernel segment) or SEG_FLAG_USER (user segment)
- * 
+ *
  * @param percpu per-CPU structure (OUT)
  * @param index index of the GDT entry
  * @param type type flags
@@ -82,7 +82,7 @@ static void set_normal_segment(percpu_t *percpu, int index, int type) {
 
 /**
  * Set the Thread-Local Storage (TLS) segment the GDT
- * 
+ *
  * @param percpu per-CPU structure (OUT)
  * @param addr address of the TLS
  * @param size size of the TLS in bytes
@@ -97,14 +97,14 @@ static void set_tls_segment(percpu_t *percpu, void *addr, size_t size) {
 
 /**
  * Initialize the Global Descriptor Table (GDT) in a per-CPU structure
- * 
+ *
  * Each CPU has its own GDT because of these segments:
  * - The kernel per-CPU data segment (GDT_PER_CPU_DATA)
  * - The TSS segment (GDT_TSS) which contains the kernel stack address of the
  *   thread currently running on the current CPU.
  * - The thread local storage segment (GDT_USER_TLS_DATA) which represents the
  *   TLS of the thread currently running on the current CPU.
- * 
+ *
  * @param percpu per-CPU structure (OUT)
  */
 static void initialize_gdt(percpu_t *percpu) {
@@ -140,7 +140,7 @@ static void initialize_gdt(percpu_t *percpu) {
 
 /**
  * Initialize per-CPU data structure for the current CPU
- * 
+ *
  * @param percpu per-CPU structure (OUT)
  */
 void init_percpu_data(percpu_t *percpu) {
@@ -156,7 +156,7 @@ void init_percpu_data(percpu_t *percpu) {
 
 /**
  * Set the TLS segment for the currently running thread
- * 
+ *
  * @param thread current thread
  */
 void machine_set_thread_local_storage(const thread_t *thread) {

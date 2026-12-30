@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2022-2025 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -71,12 +71,12 @@ static struct {
 
 /**
  * Set up a log reader to read from the start of the ring buffer
- * 
+ *
  * This is done:
  *  1) When a log reader is registered.
  *  2) When a reader is so far behind that it's next log event is no longer
  *     in the ring buffer.
- * 
+ *
  * @param reader log reader
  */
 static void initialize_at_start(log_reader_t *reader) {
@@ -86,7 +86,7 @@ static void initialize_at_start(log_reader_t *reader) {
 
 /**
  * Initialize a log reader
- * 
+ *
  * @param reader log reader
  * @param log logging function for the reader
  */
@@ -97,7 +97,7 @@ void initialize_log_reader(log_reader_t *reader, log_reader_func_t log) {
 
 /**
  * Register a log reader
- * 
+ *
  * @param reader log reader
  */
 void register_log_reader(log_reader_t *reader) {
@@ -132,7 +132,7 @@ static void tail_go_next(void) {
 
 /**
  * Update the read pointer and ID of a log reader to the next event
- * 
+ *
  * @param reader log reader
  */
 static void read_go_next(log_reader_t *reader) {
@@ -158,7 +158,7 @@ static void tail_go_to_buffer_start(void) {
 
 /**
  * Update the read pointer of a log reader to the start of the buffer
- * 
+ *
  * @param reader log reader
  */
 static void read_go_to_buffer_start(log_reader_t *reader) {
@@ -175,7 +175,7 @@ static void write_terminator(void) {
 
 /**
  * Check whether the ring buffer state tail pointer is at a terminator
- * 
+ *
  * @return true if at terminator, false otherwise
  */
 static bool tail_is_at_terminator(void) {
@@ -185,7 +185,7 @@ static bool tail_is_at_terminator(void) {
 
 /**
  * Check whether the read pointer of a log reader is at a terminator
- * 
+ *
  * @param reader log reader
  * @return true if at terminator, false otherwise
  */
@@ -196,10 +196,10 @@ static bool read_is_at_terminator(log_reader_t *reader) {
 
 /**
  * Check whether the specified pointer is in the redzone
- * 
+ *
  * The redzone is the space right after the write pointer where data will
  * possibly be overwritten when the next log event is written.
- * 
+ *
  * @param ptr pointer to check
  * @return true if tail ponter is in the redzone, false otherwise
  */
@@ -231,7 +231,7 @@ static void push_tail(void) {
 
 /**
  * Catch up a log reader to all events in the ring buffer
- * 
+ *
  * @param reader log reader
  */
 static void sync_reader(log_reader_t *reader) {
@@ -273,9 +273,9 @@ static void sync_all_readers(void) {
 
 /**
  * Log a message
- * 
+ *
  * This is the common code for error(), warning() and info().
- * 
+ *
  * @param loglevel log message level/priority
  * @param facility facility: JINUE_LOG_FACILITY_KERNEL or userspace value
  * @param format printf-style format string for the message
@@ -307,7 +307,7 @@ static void log_message(
     /* Here, the write pointer is where we want it to be. Before we can write
      * the new event, we need to push the tail pointer if it is in the red
      * zone.
-     * 
+     *
      * Edge case: when writing the very first event, the tail pointer is at the
      * beginning of the ring buffer and we want it to stay there to let the
      * write pointer overtake it. We will only start moving the tail pointer
@@ -330,7 +330,7 @@ static void log_message(
 
 /**
  * Log a message
- * 
+ *
  * @param loglevel log message level/priority
  * @param facility facility: JINUE_LOG_FACILITY_KERNEL or userspace value
  * @param format printf-style format string for the message
@@ -348,7 +348,7 @@ void log(uint8_t loglevel, uint8_t facility, const char *restrict format, ...) {
 
 /**
  * Log a general information message from the kernel
- * 
+ *
  * @param format printf-style format string for the message
  * @param ... format string arguments
  */
@@ -364,7 +364,7 @@ void info(const char *restrict format, ...) {
 
 /**
  * Log a warning message from the kernel
- * 
+ *
  * @param format printf-style format string for the message
  * @param ... format string arguments
  */
@@ -380,7 +380,7 @@ void warn(const char *restrict format, ...) {
 
 /**
  * Log an error message from the kernel
- * 
+ *
  * @param format printf-style format string for the message
  * @param ... format string arguments
  */
@@ -396,7 +396,7 @@ void error(const char *restrict format, ...) {
 
 /**
  * Log an emergency message from the kernel
- * 
+ *
  * @param format printf-style format string for the message
  * @param ... format string arguments
  */
