@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2025 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -35,10 +35,10 @@
 
 /**
  * Get address of the Extended BIOS Data Area (EBDA)
- * 
+ *
  * The returned address is a physical address guaranteed to be aligned on a
  * 16-byte boundary. This information is read from the Bios Data Area (BDA).
- * 
+ *
  * @param first1mb mapping of first 1MB of memory
  * @return address of EBDA, 0 for none or if it could not be determined
  */
@@ -54,7 +54,7 @@ uint32_t get_bios_ebda_addr(const addr_t first1mb) {
 
 /**
  * Get the base (aka. conventional) memory size from the BIOS
- * 
+ *
  * The returned size is guaranteed to be a multiple of 1 kB. This information
  * is read from the Bios Data Area (BDA). This function must be called early in
  * the boot process while conventional memory is still mapped 1:1 in virtual

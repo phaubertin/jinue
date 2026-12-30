@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2019-2024 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -199,7 +199,7 @@ bool pic8259_is_spurious(int irq) {
     /* Spurious interrupt on the proxied PIC: we must not send a EOI to the
      * proxied PIC, but we must send it to the main PIC that got interrupted
      * by the proxied PIC.
-     * 
+     *
      * This is true unless another interrupt is in service on the proxied PIC
      * (special fully nested mode). */
     if(isr == 0) {

@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -45,11 +45,11 @@
 
 /**
  * Deliver a signal to the current thread
- * 
+ *
  * This function is called when the thread is returning to userspace from a
  * system call or an interrupt when it has been determined that a signal needs
  * to be delivered.
- * 
+ *
  * @param trapframe trap frame
  * @param signo signal number of signal to deliver
  * @param sigmask original signal mask to save along with context
@@ -152,10 +152,10 @@ void deliver_signal(trapframe_t *trapframe, int signo, sigmask_t sigmask) {
 
 /**
  * Return from as signal
- * 
+ *
  * We need to take some care here since it's not safe to allow userspace
  * direct control over some parts of the trap frame.
- * 
+ *
  * @param trapframe trap frame
  * @param ucontext user space context
  */

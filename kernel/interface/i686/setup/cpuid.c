@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -39,7 +39,7 @@
 
 /**
  * Identify the CPU vendor based on CPUID results
- * 
+ *
  * @param basic0 CPUID leaf 0
  * @return CPU vendor
  */
@@ -100,7 +100,7 @@ static int identify_vendor(const x86_cpuid_regs_t *basic0) {
 
 /**
  * Detect CPU vendor and features
- * 
+ *
  * @param bootinfo boot information structure
  * @return CPU vendor
  */
@@ -149,7 +149,7 @@ void detect_cpu_features(bootinfo_t *bootinfo) {
          *   Returns processor version information in EAX and Extended CPUID
          *   feature flags in EDX. EDX bit 20 indicates NoExecute support.
          *   NoExecute is used in Windows XP SP2 for virus protection. "
-         * 
+         *
          * The "VIA C3 Nehemiah Processor Datasheet" section 2.3.2 (and
          * specifically table 3-3) shows the meaning of bit 6 of the
          * standard feature flags as "Physical Address Extension" but

@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2025-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -40,7 +40,7 @@
 
 /**
  * Verify the checksum of an ACPI data structure (RSDP, RSDT, ACPI table)
- * 
+ *
  * On x86, this function is also used to verify the checksum of the floating
  * pointer structure and MP configuration table header from Intel's
  * Multiprocessor Specification since the checksum algorithm is the same.
@@ -61,7 +61,7 @@ bool verify_acpi_checksum(const void *buffer, size_t buflen) {
 
 /**
  * Validate the ACPI RSDP
- * 
+ *
  * @param rsdp pointer to ACPI RSDP
  * @return true is RSDP is valid, false otherwise
  */
@@ -99,7 +99,7 @@ static bool verify_table_signature(const acpi_table_header_t *header, const char
 
 /**
  * Map ACPI RSDP
- * 
+ *
  * We don't validate the contents (checksum, revision) because this has already
  * been done by find_acpi_rsdp().
  *
@@ -193,10 +193,10 @@ static const acpi_rsdt_t *map_rsdt(uint64_t rsdt_paddr, bool is_xsdt) {
 
 /**
  * Match a table to a table definition
- * 
+ *
  * If there is a match, resize the existing mapping of the table header to the
  * whole table.
- * 
+ *
  * @param header table header
  * @param table_defs table definitions array terminated by a NULL signature
  * @return true on successful match, false otherwise
@@ -268,7 +268,7 @@ static void process_rsdt(const acpi_rsdt_t *rsdt, bool is_xsdt, const acpi_table
 
 /**
  * Log information regarding ACPI tables that were found
- * 
+ *
  * @param table_defs table definitions array terminated by a NULL signature
  */
 static void report_tables(const acpi_table_def_t *table_defs) {
@@ -285,7 +285,7 @@ static void report_tables(const acpi_table_def_t *table_defs) {
 
 /**
  * Map the ACPI tables in the kernel's mapping area
- * 
+ *
  * @param rsdp_paddr physical memory address of the RSDP
  * @param table_defs table definitions array terminated by a NULL signature
  */
@@ -317,7 +317,7 @@ void map_acpi_tables(paddr_t rsdp_paddr, const acpi_table_def_t *table_defs) {
 
 /**
  * Get the first structure/entry from the MADT
- * 
+ *
  * @param madt pointer to the MADT (can be NULL)
  * @return pointer to the first structure if any, NULL otherwise
  */
@@ -343,7 +343,7 @@ const madt_entry_header_t *get_acpi_madt_first(const acpi_madt_t *madt) {
 
 /**
  * Get the next structure/entry from the MADT
- * 
+ *
  * @param madt pointer to the MADT (must not be NULL)
  * @param current pointer to the current structure
  * @return pointer to the next structure if any, NULL otherwise
@@ -370,7 +370,7 @@ const madt_entry_header_t *get_acpi_madt_next(
 
 /**
  * Get the first structure/entry with given type from the MADT
- * 
+ *
  * @param madt pointer to the MADT (can be NULL)
  * @param type structure type
  * @return pointer to first structure with given type if any, NULL otherwise

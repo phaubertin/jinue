@@ -33,12 +33,12 @@
  * bytes array. Each character is 16x8 pixels and each byte represents one line
  * of that character (so 16 bytes for a full character). The characters in the
  * range 0x20-0x7e inclusive are represented.
- * 
+ *
  * The original source is file sys/dev/vt/font/vt_font_default.c within the
  * FreeBSD source code, git revision 526bd072b33e3e255748e547fdc21ab15e77b709.
- * 
+ *
  * Original header comment (for the non-modified version):
- * 
+ *
  * 	 This is the "Terminus BSD Console" font.  It is identical to the standard
  * 	 variant of Terminus Font 8x16, but provided under the 2-clause BSD License
  * 	 (FreeBSD License).  Please contribute any changes back to Mr. Zhekov at

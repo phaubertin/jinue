@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2023-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -175,11 +175,11 @@ static void *get_at_phdr(const Elf32_Ehdr *ehdr) {
 
 /**
  * Map the protection flags
- * 
+ *
  * Maps the protection flags in a program headers' p_flags member to the
  * JINUE_PROT_READ, JINUE_PROT_WRITE and/or JINUE_PROT_EXEC protection
  * flags.
- * 
+ *
  * @param p_flags flags
  * @return start of stack in loader address space
  *
@@ -204,7 +204,7 @@ static int map_protection_flags(Elf32_Word p_flags) {
 
 /**
  * Load the loadable (PT_LOAD) segments from the ELF binary
- * 
+ *
  * @param elf_info ELF information structure (output)
  * @param exec_file file structure for the ELF binary
  * @return EXIT_SUCCESS on success, EXIT_FAILURE on failure
@@ -327,7 +327,7 @@ size_t count_environ(void) {
 
 /**
  * Write the command line argument strings
- * 
+ *
  * The loader's own argc and argv should be passed as the argc and argv
  * parameters. This function takes care of substituting argv[0] with the
  * file name from the ELF binary directory entry.
@@ -337,7 +337,7 @@ size_t count_environ(void) {
  * @param argc number of command line arguments
  * @param argv command line arguments
  * @return address of first byte following the last terminator
- * 
+ *
  * */
 char *write_cmdline_arguments(char *dest, const file_t *exec_file, int argc, char *argv[]) {
     strcpy(dest, exec_file->name);
@@ -355,7 +355,7 @@ char *write_cmdline_arguments(char *dest, const file_t *exec_file, int argc, cha
  * Write the environment variable strings
  *
  * @param dest write destination
- * 
+ *
  * */
 void write_environ(char *dest) {
     for(int idx = 0; environ[idx] != NULL; ++idx) {
@@ -404,10 +404,10 @@ static void initialize_string_array(
 
 /**
  * Initialize the stack
- * 
+ *
  * Initializes the command line arguments, the environment variables and the
  * auxiliary vectors.
- * 
+ *
  * The loader's own argc and argv should be passed as the argc and argv
  * parameters. This function takes care of substituting argv[0] with the
  * file name from the ELF binary directory entry.
@@ -498,7 +498,7 @@ static void initialize_stack(
  * This function loads the loadable segments of an ELF binary, sets up the
  * stack and fills an ELF information structure with information about the
  * binary.
- * 
+ *
  * The loader's own argc and argv should be passed as the argc and argv
  * parameters. This function takes care of substituting argv[0] with the
  * file name from the ELF binary directory entry.

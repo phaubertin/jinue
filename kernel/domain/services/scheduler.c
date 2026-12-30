@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2019-2024 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -47,7 +47,7 @@ static struct {
 
 /**
  * Get the thread at the head of the ready queue
- * 
+ *
  * @return thread ready to run, NULL if there are none
  *
  */
@@ -63,7 +63,7 @@ static thread_t *dequeue_ready_thread(void) {
 
 /**
  * Get the next thread to run
- * 
+ *
  * @param current_can_run whether the current thread can continue running
  * @return thread ready to run
  *
@@ -90,11 +90,11 @@ static thread_t *select_next_ready_thread(bool current_can_run) {
 
 /**
  * Add a thread to the ready queue (without locking)
- * 
+ *
  * This funtion contains the business logic for ready_thread() without the
  * locking. Some functions beside ready_thread() that need to block and then
  * unlock call it, hence why it is a separate function.
- * 
+ *
  * @param thread the thread
  *
  */
@@ -148,7 +148,7 @@ void scheduler_tick(void) {
 
 /**
  * Add a thread to the ready queue
- * 
+ *
  * @param thread the thread
  *
  */
@@ -162,7 +162,7 @@ void ready_thread(thread_t *thread) {
 
 /**
  * Yield the current thread
- * 
+ *
  * The current thread is added at the tail of the ready queue. It continues
  * running if no other thread is ready to run.
  */
@@ -175,9 +175,9 @@ void yield_current_thread(void) {
 
 /**
  * Switch to another thread
- * 
+ *
  * The current thread remains ready to run and is added to the ready queue.
- * 
+ *
  * @param to thread to switch to
  *
  */
@@ -199,7 +199,7 @@ void switch_to_thread(thread_t *to) {
 
 /**
  * Switch to another thread and block the current thread
- * 
+ *
  * @param to thread to switch to
  *
  */
@@ -217,16 +217,16 @@ void switch_to_thread_and_block(thread_t *to) {
 
 /**
  * Block the current thread and then unlock a lock
- * 
+ *
  * The lock is unlocked *after* the switch to another thread. This function
  * eliminates race conditions when enqueuing the current thread to a queue,
  * setting it as the awaiter of another thread, etc. and then blocking, if
  * the following sequence is followed:
- * 
+ *
  *  1. Take the lock (e.g. the lock protecting a queue).
  *  2. Add the thread (e.g. to the queue).
  *  3. Call this function to block the thread and release the lock atomically.
- * 
+ *
  * @param lock the lock to unlock after switching thread
  *
  */
@@ -246,7 +246,7 @@ void block_current_thread_and_unlock(spinlock_t *lock) {
 
 /**
  * Switch away from exiting thread
- * 
+ *
  * This must be done with care since both the current process and thread might
  * be destroyed and/or freed while doing this.
  */

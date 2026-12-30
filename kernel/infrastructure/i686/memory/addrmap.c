@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2019-2025 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -80,7 +80,7 @@ static bool ranges_intersect(
 
 /**
  * Determines whether a memory range is in available memory
- * 
+ *
  * A range is in available memory if it is completely contained in an available
  * entry of the ACPI address map and if it intersects no unavailable entry.
  *
@@ -175,10 +175,10 @@ void check_system_address_map(const bootinfo_t *bootinfo) {
 
 /**
  * Map ACPI address map entry types to Jinue memory types
- * 
+ *
  * The values of the JINUE_MEMYPE_... constants are based on the ACPI address
  * range types, i.e. all non OEM-defined values are the same.
- * 
+ *
  * We reserve the OEM defined range starting at 0xf0000000 for Jinue-specific
  * values, so we fold all OEM defined values from the ACPI address map into a
  * single value that means "OEM defined".
@@ -247,7 +247,7 @@ static void page_align_unavailable_entry(jinue_addr_map_entry_t *entry) {
 
 /**
  * Assign and align an entry from the ACPI address map to a range
- * 
+ *
  * The range is aligned in the correct direction, i.e. by growing or shrinking,
  * based on the entry type.
  *
@@ -268,7 +268,7 @@ static void assign_and_align_from_acpi(memory_range_t *dest, const acpi_addr_ran
 
 /**
  * Clip a destination range so it doesn't intersect a clipping range
- * 
+ *
  * @param dest destination range
  * @param clipping clipping range
  */
@@ -316,7 +316,7 @@ static void clip_range(memory_range_t *dest, const memory_range_t *clipping) {
 
 /**
  * Clip an available memory range so it doesn't intersect unavailable ranges
- * 
+ *
  * @param dest destination available memory range
  * @param bootinfo boot information structure
  */
@@ -343,7 +343,7 @@ static void clip_available_range(memory_range_t *dest, const bootinfo_t *bootinf
 
 /**
  * Find a range that the user space loader can use for allocations
- * 
+ *
  * This is a hint provided to the user space loader so it can start allocating
  * memory early without having to parse the full address map.
  *
@@ -413,7 +413,7 @@ static void find_available_range_for_loader(memory_range_t *dest, const bootinfo
 
 /**
  * Add a kernel entry to the address map reported to user space.
- * 
+ *
  * @param entry kernel entry to add
  */
 static void add_kernel_entry(const jinue_addr_map_entry_t *entry) {
@@ -423,23 +423,23 @@ static void add_kernel_entry(const jinue_addr_map_entry_t *entry) {
 
 /**
  * Deduplicate and merge an unavailable address map entry being added
- * 
+ *
  * Given a new unavailable (i.e. shared or reserved) entry to be added, this
  * function:
- * 
+ *
  * 1) Attempts to find an existing entry of the same type that intersects the
  *    new one and, if one is found, extend it to include the range of the new
  *    entry.
  * 2) Determine whether the new entry should be a added or not to the address
  *    map. It isn't added if it is redundant with an existing entry.
- * 
+ *
  * This function does not handle all duplication cases. Specifically, a new
  * entry could make it possible to merge two existing entries by bridging them,
  * but this case, which would require deleting an existing entry, is not
  * handled. However, it works well enough to handle commonly encountered cases,
  * notably ACPI tables which are often multiple structures smaller than a page
  * packed closely together, with multiple sharing the same page.
- * 
+ *
  * @param new_entry the new entry being considered
  * @return true if the entry should be added, false if is shouldn't
  */
@@ -484,12 +484,12 @@ static bool deduplicate_unavailable_entry(const jinue_addr_map_entry_t *new_entr
 
 /**
  * Add a shared memory range to the address map.
- * 
+ *
  * Memory in shared ranges can be mapped read only by user space.
- * 
+ *
  * This function takes care of page-aligning the range and deduplicating
  * entries, so it can be used for e.g. individual ACPI tables.
- * 
+ *
  * @param addr start address of the range
  * @param size size of the range in bytes
  */
@@ -510,12 +510,12 @@ void machine_add_shared_to_address_map(uint64_t addr, uint64_t size) {
 
 /**
  * Add a reserved memory range to the address map.
- * 
+ *
  * Memory in reserved ranges cannot be mapped at all by user space.
- * 
+ *
  * This function takes care of page-aligning the range and deduplicating
  * entries.
- * 
+ *
  * @param addr start address of the range
  * @param size size of the range in bytes
  */
@@ -536,7 +536,7 @@ void machine_add_reserved_to_address_map(uint64_t addr, uint64_t size) {
 
 /**
  * Initialize the address map reported to user space
- * 
+ *
  * @param bootinfo boot information structure
  */
 void initialize_address_map(const bootinfo_t *bootinfo) {
@@ -570,10 +570,10 @@ void initialize_address_map(const bootinfo_t *bootinfo) {
 
 /**
  * Write the address map for user space to the specified buffer
- * 
+ *
  * The written address map is the ACPI address map to which a few
  * Jinue-specific ranges are added:
- * 
+ *
  * - The location of the kernel image and RAM disk image.
  * - Memory reserved by the kernel for its own use.
  * - The allocation hint for the user space loader.

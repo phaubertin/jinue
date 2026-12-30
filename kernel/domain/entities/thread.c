@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2019-2024 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -60,14 +60,14 @@ const object_type_t *object_type_thread = &object_type;
 
 /**
  * Thread constructor
- * 
+ *
  * The in-kernel thread implementation separates thread creation and thread
  * startup, which allows an application to keep kernel thread objects around in
  * a thread pool and reuse them as application threads exit and new ones start.
  * This function constructs a thread but does not start it. thread_run() (or
  * thread_run_first()) does that on an already constructed thread that has
  * been prepared for a first or new run with thread_prepare().
- * 
+ *
  * @param process process in which to create the new thread
  * @return thread on success, NULL on memory allocation error
  *
@@ -94,10 +94,10 @@ thread_t *thread_new(process_t *process) {
 
 /**
  * Free a thread
- * 
+ *
  * This function implements the "free" operation of the runtime type
  * definition.
- * 
+ *
  * @param object object header of thread object
  *
  */
@@ -108,17 +108,17 @@ static void free_op(object_header_t *object) {
 
 /**
  * Prepare a thread to be run
- * 
+ *
  * Initializes the thread state. This initialization includes preparing the
  * context on the stack with the specified initial stack pointer and entry
  * point.
- * 
+ *
  * This function is separate from the thread constructor to allow a thread
  * to be reused by the application. (See thread_new())
- * 
+ *
  * Once a thread has been prepared by calling this function, it can be run
  * by calling thread_run() (or thread_run_first()).
- * 
+ *
  * @param thread the thread
  * @param params initialization parameters
  *
@@ -150,7 +150,7 @@ void thread_prepare(thread_t *thread, const thread_params_t *params) {
 
 /**
  * Common logic for a starting thread
- * 
+ *
  * @param thread the thread that is starting
  *
  */
@@ -166,12 +166,12 @@ static void thread_is_starting(thread_t *thread) {
 
 /**
  * Run the first thread
- * 
+ *
  * This function must not call get_current_thread() because that function will
  * not find a thread_t structure where it expects to find it relative to the
  * stack pointer. It must also actually switch to the thread instead of just
  * adding it to the ready queue for the thread to actually run.
- * 
+ *
  * @param thread the thread to run
  *
  */
@@ -185,10 +185,10 @@ void thread_run_first(thread_t *thread) {
 
 /**
  * Run a thread
- * 
+ *
  * Before this function is called, the thread must have been prepared with
  * thread_prepare().
- * 
+ *
  * @param thread the thread to run
  *
  */
@@ -200,7 +200,7 @@ void thread_run(thread_t *thread) {
 
 /**
  * Terminate the current thread
- * 
+ *
  * The thread is destroyed and freed only if there are no more references to it
  * (i.e. no descriptors referencing it). Otherwise, it remains available to be
  * reused by calling thread_prepare() and then thread_run() again.
@@ -237,7 +237,7 @@ void thread_terminate_current(void) {
 
 /**
  * Block until thread terminates
- * 
+ *
  * @param thread awaited thread
  * @return zero on success, negated error code on failure
  *
@@ -279,7 +279,7 @@ int thread_await(thread_t *thread) {
 
 /**
  * Detach a thread
- * 
+ *
  * @param thread thread to detach
  * @return zero on success, negated error code on failure
  *
@@ -310,7 +310,7 @@ int thread_detach(thread_t *thread) {
 
 /**
  * Set the address and size of the Thread-Local Storage (TLS)
- * 
+ *
  * @param thread the thread
  * @param addr address of thread-local storage
  * @param size size of thread-local storage

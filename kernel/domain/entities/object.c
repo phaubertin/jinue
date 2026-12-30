@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2024 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -82,7 +82,7 @@ void object_close(object_header_t *object, const descriptor_t *desc) {
 
 /**
  * Mark object as destroyed
- * 
+ *
  * The state of the object is destoyed after this function is called but the
  * object is not freed because it might still be referenced.
  *
@@ -113,10 +113,10 @@ void object_add_ref(object_header_t *object) {
 
 /**
  * Decrement the reference count of an object
- * 
+ *
  * If the reference count falls to zero, the object is destroyed and the "free"
  * op from the runtime type definition is called, freeing the object.
- * 
+ *
  * This function is called by assembly code. See machine_switch_thread() and
  * machine_switch_and_unref_thread().
  *

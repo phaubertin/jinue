@@ -1,22 +1,22 @@
 /*
  * Copyright (C) 2019-2026 Philippe Aubertin.
  * All rights reserved.
-
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
- * 
+ *
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * 3. Neither the name of the author nor the names of other contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -430,13 +430,13 @@ int reply_error_to_message(thread_t *replier, uintptr_t errcode) {
  * Abort a send or receive operation in progress
  *
  * The send or receive operation fails with JINUE_EIO.
- * 
+ *
  * Situations that make calling this function necessary:
  *  - The thread is queued on an IPC endpoint's send or receive queue and the
  *    endpoint is being destroyed.
  *  - The sending thread is blocked being serviced by a receiver thread and the
  *    receiver thread exits without replying.
- * 
+ *
  * @param thread thread blocked on an IPC operation
  *
  */
