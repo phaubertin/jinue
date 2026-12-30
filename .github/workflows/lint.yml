@@ -1,0 +1,24 @@
+name: Format code
+
+on:
+  pull_request:
+    branches: [ '*' ]
+
+jobs:
+  lint:
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+
+    - uses: actions/checkout@v7
+
+    - name: Install dependencies
+      run: sudo apt update && sudo apt-get install -y clang-format-22
+
+    - name: configure
+      run: ./configure --werror
+
+    - name: Check code formatting
+      run: make check-lint
