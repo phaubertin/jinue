@@ -50,6 +50,8 @@ LINT_PATHS = \
 	$(userspace)/loader \
 	$(userspace)/testapp
 
+CLANG_FORMAT ?= clang-format-22
+
 # make all (default target) will build the kernel image
 targets.phony = kernel
 
@@ -62,14 +64,14 @@ check:
 	make -C tests check
 
 # fix code formatting
-.PHONY: fix
-fix:
-	find $(LINT_PATHS) -name '*.c' -o -name '*.h' | xargs clang-format -i
+.PHONY: fix-lint
+fix-lint:
+	find $(LINT_PATHS) -name '*.c' -o -name '*.h' | xargs $(CLANG_FORMAT) -i
 
 # check code formatting
-.PHONY: lint
-lint:
-	find $(LINT_PATHS) -name '*.c' -o -name '*.h' | xargs clang-format --dry-run --Werror 
+.PHONY: check-lint
+check-lint:
+	find $(LINT_PATHS) -name '*.c' -o -name '*.h' | xargs $(CLANG_FORMAT) --dry-run --Werror 
 
 # install kernel image in /boot
 .PHONY: install
