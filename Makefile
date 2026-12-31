@@ -42,6 +42,17 @@ subdirs = \
 	$(virtualbox) \
 	tests
 
+LINT_PATHS = \
+	kernel \
+	include \
+	$(libc) \
+	$(libjinue) \
+	$(userspace)/loader \
+	$(userspace)/testapp
+
+UNCRUSTIFY ?= uncrustify
+UNCRUSTIFY_CONFIG ?= devel/uncrustify/uncrustify.cfg
+
 # make all (default target) will build the kernel image
 targets.phony = kernel
 
@@ -52,6 +63,18 @@ include $(common)
 .PHONY: check
 check:
 	make -C tests check
+
+# fix code formatting
+.PHONY: fix-lint
+fix-lint:
+	find $(LINT_PATHS) \( -name '*.c' -o -name '*.h' \) -print0 \
+	| xargs -0 -r $(UNCRUSTIFY) -c $(UNCRUSTIFY_CONFIG) --replace --no-backup
+
+# check code formatting
+.PHONY: check-lint
+check-lint:
+	find $(LINT_PATHS) \( -name '*.c' -o -name '*.h' \) -print0 \
+	| xargs -0 -r $(UNCRUSTIFY) -c $(UNCRUSTIFY_CONFIG) --check
 
 # install kernel image in /boot
 .PHONY: install
