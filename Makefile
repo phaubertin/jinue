@@ -50,7 +50,8 @@ LINT_PATHS = \
 	$(userspace)/loader \
 	$(userspace)/testapp
 
-CLANG_FORMAT ?= clang-format-22
+UNCRUSTIFY ?= uncrustify
+UNCRUSTIFY_CONFIG ?= devel/uncrustify/uncrustify.cfg
 
 # make all (default target) will build the kernel image
 targets.phony = kernel
@@ -66,12 +67,14 @@ check:
 # fix code formatting
 .PHONY: fix-lint
 fix-lint:
-	find $(LINT_PATHS) -name '*.c' -o -name '*.h' | xargs $(CLANG_FORMAT) -i
+	find $(LINT_PATHS) \( -name '*.c' -o -name '*.h' \) -print0 \
+	| xargs -0 -r $(UNCRUSTIFY) -c $(UNCRUSTIFY_CONFIG) --replace --no-backup
 
 # check code formatting
 .PHONY: check-lint
 check-lint:
-	find $(LINT_PATHS) -name '*.c' -o -name '*.h' | xargs $(CLANG_FORMAT) --dry-run --Werror 
+	find $(LINT_PATHS) \( -name '*.c' -o -name '*.h' \) -print0 \
+	| xargs -0 -r $(UNCRUSTIFY) -c $(UNCRUSTIFY_CONFIG) --check
 
 # install kernel image in /boot
 .PHONY: install
